@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thaïlande 2026 — Récap Yssa & Morgane</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #0A4B6B;
+    color: #1e293b;
+    min-height: 100vh;
+    padding: 24px 16px 48px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    text-align: center;
+    margin-bottom: 32px;
+    color: white;
+  }
+  .header h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .header p { color: #a8d8ea; font-size: 1rem; }
+  .header .pill {
+    display: inline-block;
+    background: #E56B2E;
+    color: white;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-top: 10px;
+  }
+
+  /* ── SECTION TITLES ── */
+  .section-title {
+    max-width: 1100px;
+    margin: 0 auto 14px;
+    color: white;
+    font-size: 1.25rem;
+    font-weight: 800;
+    display: flex; align-items: center; gap: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .section-title .num {
+    background: #E56B2E;
+    color: white;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; font-weight: 900;
+  }
+
+  /* ── TABLE WRAPPER ── */
+  .table-wrap {
+    max-width: 1100px;
+    margin: 0 auto 40px;
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  }
+  table { width: 100%; border-collapse: collapse; }
+  thead tr { background: #0A4B6B; }
+  thead th {
+    color: #a8d8ea;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 13px 14px;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  tbody tr { transition: background 0.15s; border-bottom: 1px solid #e2e8f0; }
+  tbody tr:hover { background: #F0FDFA; }
+  tbody tr:last-child { border-bottom: none; }
+  td { padding: 11px 14px; font-size: 0.88rem; vertical-align: middle; }
+
+  /* Option continuation rows */
+  tr.option-row td {
+    background: #F8FAFC;
+    border-top: 1px dashed #cbd5e1;
+  }
+  tr.option-row:hover td { background: #ecfdf5; }
+
+  /* Group separator: bottom border of last option in a group */
+  tr.group-end td { border-bottom: 2px solid #cbd5e1; }
+
+  /* transport rows */
+  tr.transit td { background: #EFF8FF; }
+  tr.transit:hover td { background: #dbeafe; }
+
+  /* ── BADGES ── */
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .badge-green { background: #DCFCE7; color: #15803D; }
+  .badge-blue  { background: #DBEAFE; color: #1D4ED8; }
+  .badge-teal  { background: #CCFBF1; color: #0F766E; }
+  .badge-orange{ background: #FEF3C7; color: #B45309; }
+  .badge-red   { background: #FEE2E2; color: #B91C1C; }
+  .badge-gray  { background: #F1F5F9; color: #475569; }
+
+  /* ── RATING ── */
+  .rating {
+    display: inline-flex; align-items: center; gap: 3px;
+    background: #0D9488; color: white;
+    padding: 3px 9px; border-radius: 8px;
+    font-size: 0.78rem; font-weight: 800;
+  }
+  .rating.gold { background: #D97706; }
+
+  /* ── PRICE ── */
+  .price { font-weight: 800; color: #0D9488; font-size: 0.95rem; }
+  .price-na { font-weight: 700; color: #B91C1C; font-size: 0.88rem; }
+  .price-total { font-weight: 800; color: #0A4B6B; font-size: 0.95rem; }
+  .price-sub { color: #94a3b8; font-size: 0.72rem; display: block; margin-top: 2px; }
+
+  /* ── LINK BUTTON ── */
+  .btn-book {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: #0D9488; color: white;
+    padding: 5px 12px; border-radius: 8px;
+    text-decoration: none; font-size: 0.78rem; font-weight: 700;
+    white-space: nowrap;
+    transition: background 0.15s;
+  }
+  .btn-book:hover { background: #0E7490; }
+  .btn-book.urgent { background: #C0392B; }
+  .btn-book.urgent:hover { background: #A93226; }
+  .btn-book.muted { background: #94a3b8; }
+  .btn-book.muted:hover { background: #64748b; }
+
+  /* ── CITY NAME ── */
+  .city-name { font-weight: 800; font-size: 0.95rem; }
+  .city-sub { color: #64748b; font-size: 0.78rem; margin-top: 2px; }
+
+  /* ── HOTEL NAME ── */
+  .hotel-name { font-weight: 700; color: #0A4B6B; }
+  .hotel-sub { color: #64748b; font-size: 0.78rem; margin-top: 2px; line-height: 1.45; }
+
+  /* ── TRANSPORT ICON ── */
+  .transport-icon { font-size: 1.2rem; margin-right: 5px; }
+
+  /* ── TOTAL ROW ── */
+  tr.total-row td {
+    background: #0A4B6B;
+    color: white;
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+  tr.total-row .price { color: #E56B2E; font-size: 1rem; }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    color: #a8d8ea;
+    font-size: 0.8rem;
+    margin-top: 16px;
+  }
+
+  /* URGENT tag */
+  .urgent-tag {
+    display: inline-block;
+    background: #C0392B;
+    color: white;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-size: 0.68rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    vertical-align: middle;
+    margin-left: 5px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .header h1 { font-size: 1.4rem; }
+    td, th { padding: 8px 8px; }
+    .btn-book { padding: 4px 8px; font-size: 0.72rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>✈ Thaïlande 2026</h1>
+  <p>Yssa &amp; Morgane — 29 juillet → 19 août</p>
+  <div class="pill">21 jours · 19 nuits · Options à confirmer</div>
+</div>
+
+<!-- TABLE 1 : HÉBERGEMENTS -->
+<div class="section-title"><div class="num">1</div> Hébergements — Options par destination</div>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Destination</th>
+        <th>Quartier</th>
+        <th>Dates</th>
+        <th>Nuits</th>
+        <th>Hôtel / Hébergement</th>
+        <th>Note</th>
+        <th>Prix total</th>
+        <th>Réserver</th>
+      </tr>
+    </thead>
+    <tbody>
+
+      <!-- ═══ BANGKOK ALLER ═══ -->
+      <tr>
+        <td rowspan="2">
+          <div class="city-name">🏙 Bangkok (aller)</div>
+          <div class="city-sub">Sukhumvit / Thonglor</div>
+        </td>
+        <td rowspan="2">Wattana · BTS Thonglor</td>
+        <td rowspan="2">30 juil – 1 août</td>
+        <td rowspan="2"><span class="badge badge-blue">2 nuits</span></td>
+        <td>
+          <div class="hotel-name">✨ Jasmine 59 Hotel Thonglor Bangkok</div>
+          <div class="hotel-sub">2 piscines · Sauna · Spa · Jacuzzi · Vue sur la ville · Studio 33m² ou Chambre 45m² · Genius -10%</div>
+        </td>
+        <td><span class="rating">9.0</span></td>
+        <td><span class="price">€124</span><span class="price-sub">Studio (non-remb.) · €141 annul. gratuite</span></td>
+        <td><a class="btn-book" href="https://www.booking.com/hotel/th/jasmine-exclusive-59.fr.html?checkin=2026-07-30&checkout=2026-08-01&group_adults=2" target="_blank">🔗 Booking</a></td>
+      </tr>
+      <tr class="option-row group-end">
+        <td>
+          <div class="hotel-name">The Park Nine Hotel Srinakarin</div>
+          <div class="hotel-sub">Jardin tropical · 2 piscines · Studio 55m² · Près aéroport BKK · PDJ superbe inclus · Genius -10%</div>
+        </td>
+        <td><span class="rating">9.1</span></td>
+        <td><span class="price">€111</span><span class="price-sub">Studio (non-remb.) · €121 avec PDJ</span></td>
+        <td><a class="btn-book" href="https://www.booking.com/hotel/th/the-park-9-a-living-serviced-residence.fr.html?checkin=2026-07-30&checkout=2026-08-01&group_adults=2" target="_blank">🔗 Booking</a></td>
+      </tr>
+
+      <!-- ═══ CHIANG MAI ═══ -->
+      <tr>
+        <td rowspan="2">
+          <div class="city-name">🏔 Chiang Mai</div>
+          <div class="city-sub">Vieille ville historique</div>
+        </td>
+        <td rowspan="2">Phra Sing · Intra-muros</td>
+        <td rowspan="2">2 – 5 août</td>
+        <td rowspan="2"><span class="badge badge-blue">3 nuits</span></td>
+        <td>
+          <div class="hotel-name">✨ Thai Akara – Lanna Boutique Hotel</div>
+          <div class="hotel-sub">Piscine chauffée · SDB incroyable · PDJ superbe inclus · Taxi aéroport gratuit · Architecture Lanna · Genius -24%</div>
+        </td>
+        <td><span class="rating gold">9.3 ⭐</span></td>
+        <td><span class="price">€249</span><span class="price-sub">3 nuits + PDJ (non-remb.) · €283 annul. gratuite</span></td>
+        <td><a class="btn-book" href="https://www.booking.com/hotel/th/thai-akara-lanna-boutqiue.fr.html?checkin=2026-08-02&checkout=2026-08-05&group_adults=2" target="_blank">🔗 Booking</a></td>
+      </tr>
+      <tr class="option-row group-end">
+        <td>
+          <div class="hotel-name">✨ El Barrio Lanna</div>
+          <div class="hotel-sub">Vue montagne · PDJ buffet gratuit (Genius) · Piscine · Taxi aéroport gratuit · Genius -20%</div>
+        </td>
+        <td><span class="rating">8.9</span></td>
+        <td><span class="price">€250</span><span class="price-sub">Deluxe + PDJ incl. (non-remb.) · €257 annul. gratuite</span></td>
+        <td><a class="btn-book" href="https://www.booking.com/hotel/th/el-barrio-lanna.fr.html?checkin=2026-08-02&checkout=2026-08-05&group_adults=2" target="_blank">🔗 Booking</a></td>
+      </tr>
+
+      <!-- ═══ KHAO SOK ═══ -->
+      <tr>
+        <td rowspan="2">
+          <div class="city-name">🌿 Khao Sok</div>
+          <div class="city-sub">Parc national</div>
+        </td>
+        <td rowspan="2">Village Khao Sok</td>
+        <td rowspan="2">5 – 7 août</td>
+        <td rowspan="2"><span class="badge badge-teal">2 nuits</span></td>
+        <td>
+          <div class="hotel-name">✨ Khaosok Sunset Resort</div>
+          <div class="hotel-sub">Maisonnettes de charme · Piscine · 800m du parc · Snacks &amp; boissons inclus · Genius -19%</div>
+        </td>
+        <td><span class="rating gold">9.6 🏆</span></td>
+        <td><span class="price">€157</span><span class="price-sub">2 nuits · annulation gratuite</span></td>
+        <td><a class="btn-book" href="https://www.booking.com/hotel/th/khaosok-sunset-resort.fr.html?checkin=2026-08-05&checkout=2026-08-07&group_adults=2" target="_blank">🔗 Booking</a></td>
+      </tr>
+      <tr class="option-row group-end">
+        <td>
+          <div class="hotel-name">Khao Sok River &amp; Jungle Resort</div>
+          <div class="hotel-sub">En bord de rivière · PDJ inclus · 400m du parc · Excursions sur place · Genius -10%</div>
+        </td>
+        <td><span class="rating">8.6</span></td>
+        <td><span class="price">€85</span><span class="price-sub">2 nuits + PDJ · annulation gratuite</span></td>
+        <td><a class="btn-book" href="https://www.booking.com/hotel/th/khaosok-river-amp-jungle-resort.fr.html?checkin=2026-08-05&checkout=2026-08-07&group_adults=2" target="_blank">🔗 Booking</a></td>
+      </tr>
+
+      <!-- ═══ SURAT THANI (transit) ═══ -->
+      <tr class="group-end">
+        <td>
+          <div class="city-name">🛑 Surat Thani</div>
+          <div class="city-sub">Transit nuit</div>
+        </td>
+        <td>Centre-ville</td>
+        <td>7 – 8 août</td>
+        <td><span class="badge badge-gray">1 nuit</span></td>
+        <td>
+          <div class="hotel-name">Blu Monkey Hotel</div>
+          <div class="hotel-sub">Transit · AC · Proche gare ferry</div>
+        </td>
+        <td><span class="rating">8.3</span></td>
+        <td><span class="price">~€45</span></td>
+        <td><a class="btn-book" href="https://www.booking.com/searchresults.fr.html?ss=Surat+Thani&checkin=2026-08-07&checkout=2026-08-08&group_adults=2&nflt=review_score%3D80" target="_blank">🔗 Booking</a></td>
+      </tr>
+
+      <!-- ═══ KOH PHANGAN CÔTE OUEST ═══ -->
+      <tr>
+        <td rowspan="4">
+          <div class="city-name">🏝 Koh Phangan</div>
+          <div class="city-sub">Côte ouest / Srithanu</div>
+        </td>
+        <td rowspan="4">West coast · couchers de soleil</td>
+        <td rowspan="4">8 – 10 août</td>
+        <td rowspan="4"><span class="badge badge-teal">2 nuits</span></td>
+        <td>
+          <div class="hotel-name">✨ Sense Asia</div>
+          <div class="hotel-sub">Haad Tian · Bord de plage privée · Couchers de soleil · Seaview Bungalow · Piscine · Genius -11%</div>
+        </td>
+        <td><span class="rating">8.9</span></td>
+        <td><span class="price">€95</span><span class="price-sub">Seaview Bungalow · annul. gratuite</span></td>
+        <td><a class="btn-book" href="https://www.booking.com/hotel/th/senseasia-ko-phangan.fr.html?checkin=2026-08-08&checkout=2026-08-10&group_adults=2" target="_blank">🔗 Booking</a></td>
+      </tr>
+      <tr class="option-row">
+        <td>
+          <div class="hotel-name">✨ Kalulushi Bungalows</div>
+          <div class="hotel-sub">Haad Pleayleam · Écolodge bambou · Vue mer depuis hauteurs · Piscine infinity eau salée · Plage privée · Genius -5%</div>
+        </td>
+        <td><span class="rating">8.8</span></td>
+        <td><span class="price">€163</span><span class="price-sub">Bungalow Deluxe · annul. gratuite</span></td>
+        <td><a class="btn-book" href="https://www.booking.com/hotel/th/kalalushi-bungalows.fr.html?checkin=2026-08-08&checkout=2026-08-10&group_adults=2" target="_blank">🔗 Booking</a></td>
+      </tr>
+      <tr class="option-row">
+        <td>
+          <div class="hotel-name">✨ Phangan Akuna</div>
+          <div class="hotel-sub">Srithanu · Bordure de jungle · Grande piscine · Studio 35m² ou Villa 40m² · Très calme · Genius -10%</div>
+        </td>
+        <td><span class="rating">8.7</span></td>
+        <td><span class="price">€127</span><span class="price-sub">Studio (non-remb.) · €144 annul. gratuite</span></td>
+        <td><a class="btn-book" href="https://www.booking.com/hotel/th/phangan-akuna.fr.html?checkin=2026-08-08&checkout=2026-08-10&group_adults=2" target="_blank">🔗 Booking</a></td>
+      </tr>
+      <tr class="option-row group-end">
+        <td>
+          <div class="hotel-name">Tiki Beach Koh Phangan</div>
+          <div class="hotel-sub">Baan Tai · En bord de plage · 2 piscines · Plage privée · Bungalow jardin · Genius -33%</div>
+        </td>
+        <td><span class="rating">8.3</span></td>
+        <td><span class="price">€90</span><span class="price-sub">Bungalow Jardin · annul. gratuite</span></td>
+        <td><a class="btn-book" href="https://www.booking.com/hotel/th/tiki-beach-koh-phangan.fr.html?checkin=2026-08-08&checkout=2026-08-10&group_adults=2" target="_blank">🔗 Booking</a></td>
+      </tr>
+
+      <!-- ═══ KOH PHANGAN THONG NAI PAN (URGENT) ═══ -->
+      <tr class="group-end">
+        <td>
+          <div class="city-name">🏝 Koh Phangan</div>
+          <div class="city-sub">Thong Nai Pan Yai</div>
+        </td>
+        <td>Nord · plage sauvage</td>
+        <td>10 – 13 août</td>
+        <td><span class="badge badge-teal">3 nuits</span></td>
+        <td>
+          <div class="hotel-name">Thong Nai Pan Beach Residence ⭐</div>
+          <div class="hotel-sub">Bungalow 27m² · Balcon vue mer · Plage privée · Genius -15%</div>
+        </td>
+        <td><span class="rating">8.5</span></td>
+        <td>
+          <span class="price">€220</span>
+          <span class="urgent-tag">⚡ 2 restants</span>
+        </td>
+        <td><a class="btn-book urgent" href="https://www.booking.com/hotel/th/central-cottage-resort.fr.html?checkin=2026-08-10&checkout=2026-08-13&group_adults=2" target="_blank">⚡ URGENT</a></td>
+      </tr>
+
+      <!-- ═══ KOH TAO ═══ -->
+      <tr>
+        <td rowspan="2">
+          <div class="city-name">🤿 Koh Tao</div>
+          <div class="city-sub">Hilltop / Mae Haad</div>
+        </td>
+        <td rowspan="2">Hilltop · Mae Haad Beach</td>
+        <td rowspan="2">13 – 17 août</td>
+        <td rowspan="2"><span class="badge badge-blue">4 nuits</span></td>
+        <td>
+          <div class="hotel-name">✨ The Tarna Align Resort</div>
+          <div class="hotel-sub">Hilltop · Vue mer panoramique depuis la SDB · Piscine · PDJ inclus · Navette Sairee Beach 5×/jour · Genius -10%</div>
+        </td>
+        <td><span class="rating">8.0</span></td>
+        <td><span class="price">€417</span><span class="price-sub">4 nuits (non-remb.) · €506 annul. gratuite</span></td>
+        <td><a class="btn-book" href="https://www.booking.com/hotel/th/the-tarna-align-resort.fr.html?checkin=2026-08-13&checkout=2026-08-17&group_adults=2" target="_blank">🔗 Booking</a></td>
+      </tr>
+      <tr class="option-row group-end">
+        <td>
+          <div class="hotel-name">Sunrise Koh Tao</div>
+          <div class="hotel-sub">Mae Haad · En bord de plage · Terrasse vue mer · Proprio francophone Jun · Restaurant &amp; bar sur place · 1591 avis</div>
+        </td>
+        <td><span class="rating">8.6</span></td>
+        <td><span class="price">€158</span><span class="price-sub">Dortoir ×2 pers. / 4 nuits · annul. gratuite</span></td>
+        <td><a class="btn-book" href="https://www.booking.com/hotel/th/sunrise-koh-tao.fr.html?checkin=2026-08-13&checkout=2026-08-17&group_adults=2" target="_blank">🔗 Booking</a></td>
+      </tr>
+
+      <!-- ═══ BANGKOK RETOUR ═══ -->
+      <tr>
+        <td rowspan="2">
+          <div class="city-name">🌃 Bangkok (retour)</div>
+          <div class="city-sub">Sukhumvit 71</div>
+        </td>
+        <td rowspan="2">Wattana · Sukhumvit</td>
+        <td rowspan="2">17 – 19 août</td>
+        <td rowspan="2"><span class="badge badge-blue">2 nuits</span></td>
+        <td>
+          <div class="hotel-name">Somerset Sukhumvit 71 Bangkok</div>
+          <div class="hotel-sub">Wattana · Résidence de standing · <span style="color:#B91C1C;font-weight:700">⚠ Plus disponible ces dates sur Booking</span></div>
+        </td>
+        <td><span class="rating">8.5</span></td>
+        <td><span class="price-na">Complet</span><span class="price-sub">17–19 août indispo</span></td>
+        <td><a class="btn-book muted" href="https://www.booking.com/searchresults.fr.html?ss=somerset+sukhumvit+71+bangkok&checkin=2026-08-17&checkout=2026-08-19&group_adults=2" target="_blank">🔗 Voir</a></td>
+      </tr>
+      <tr class="option-row group-end">
+        <td>
+          <div class="hotel-name">✨ Jasmine 59 Hotel Thonglor Bangkok</div>
+          <div class="hotel-sub">Thonglor · 2 piscines · Sauna · Chambre 45m² ou Suite Junior · Genius -10% · ✅ Disponible ces dates</div>
+        </td>
+        <td><span class="rating">9.0</span></td>
+        <td><span class="price">€150</span><span class="price-sub">Chambre Double 45m² · annul. gratuite</span></td>
+        <td><a class="btn-book" href="https://www.booking.com/hotel/th/jasmine-exclusive-59.fr.html?checkin=2026-08-17&checkout=2026-08-19&group_adults=2" target="_blank">🔗 Booking</a></td>
+      </tr>
+
+      <!-- TOTAL -->
+      <tr class="total-row">
+        <td colspan="6"><strong>TOTAL hébergements (2 personnes) · Options à confirmer demain</strong></td>
+        <td><span class="price">à confirmer</span></td>
+        <td><span style="color:#a8d8ea; font-size:0.82rem;">selon vos choix</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- TABLE 2 : TRANSPORTS -->
+<div class="section-title"><div class="num">2</div> Transports — Tous les trajets</div>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Étape</th>
+        <th>Date</th>
+        <th>Trajet</th>
+        <th>Moyen</th>
+        <th>Durée</th>
+        <th>Prix est.</th>
+        <th>Infos pratiques</th>
+        <th>Réserver</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="badge badge-gray">0</span></td>
+        <td>29 – 30 juil.</td>
+        <td><strong>Paris → Bangkok</strong></td>
+        <td><span class="transport-icon">✈</span> Vol long courrier</td>
+        <td>~11-12h</td>
+        <td><span class="price-total">—</span></td>
+        <td><span class="badge badge-orange">Déjà réservé</span></td>
+        <td>—</td>
+      </tr>
+      <tr class="transit">
+        <td><span class="badge badge-red">1 ⚡</span></td>
+        <td>1 août (soir)</td>
+        <td><strong>Bangkok → Chiang Mai</strong></td>
+        <td><span class="transport-icon">🚂</span> Train de nuit</td>
+        <td>~13h</td>
+        <td><span class="price">~€58</span> <small style="color:#64748b">2 pers.</small></td>
+        <td>Train #9 · départ 18h40 → arrivée 07h00 · Couchette 2e cl. AC · Gare Hua Lamphong ou Krung Thep Aphiwat (Bang Sue)</td>
+        <td><a class="btn-book urgent" href="https://12go.asia/en/train/bangkok/chiang-mai?date=2026-08-01&travelers=2" target="_blank">⚡ 12Go.asia</a></td>
+      </tr>
+      <tr class="transit">
+        <td><span class="badge badge-red">2 ⚡</span></td>
+        <td>5 août (matin)</td>
+        <td><strong>Chiang Mai → Phuket</strong></td>
+        <td><span class="transport-icon">✈</span> Vol intérieur</td>
+        <td>~1h30</td>
+        <td><span class="price">~€70-120</span> <small>2 pers.</small></td>
+        <td>CNX → HKT · AirAsia · départ conseillé avant 11h pour arriver à Phuket et prendre la navette Khao Sok en journée</td>
+        <td><a class="btn-book urgent" href="https://www.airasia.com/flights/search?origin=CNX&destination=HKT&departDate=2026-08-05" target="_blank">⚡ AirAsia</a></td>
+      </tr>
+      <tr style="background:#FFF8F0;">
+        <td><span class="badge badge-orange">2b</span></td>
+        <td>5 août (après-midi)</td>
+        <td><strong>Phuket → Khao Sok</strong></td>
+        <td><span class="transport-icon">🚐</span> Minivan direct</td>
+        <td>~2h30</td>
+        <td><span class="price">~€16-28</span> <small>2 pers.</small></td>
+        <td>Navette partagée depuis aéroport Phuket ou gare routière · Opérateurs : Lomprayah, Phantip, Seatran · Départs 9h–14h · Réservez en avance ou demandez à votre lodge</td>
+        <td><a class="btn-book" href="https://12go.asia/en/travel/phuket/khao-sok?date=2026-08-05&travelers=2" target="_blank">🔗 12Go.asia</a></td>
+      </tr>
+      <tr class="transit">
+        <td><span class="badge badge-blue">3</span></td>
+        <td>7 août</td>
+        <td><strong>Khao Sok → Surat Thani</strong></td>
+        <td><span class="transport-icon">🚐</span> Minivan / Songthaew</td>
+        <td>~1h-1h30</td>
+        <td><span class="price">~€10-16</span> <small>2 pers.</small></td>
+        <td>Navette organisée par le lodge depuis le parc · ou songthaew local · Arrivée Surat Thani pour nuit transit</td>
+        <td><a class="btn-book" href="https://12go.asia/en/travel/khao-sok/surat-thani?date=2026-08-07&travelers=2" target="_blank">🔗 12Go.asia</a></td>
+      </tr>
+      <tr class="transit">
+        <td><span class="badge badge-blue">4</span></td>
+        <td>8 août</td>
+        <td><strong>Surat Thani → Koh Phangan</strong></td>
+        <td><span class="transport-icon">⛴</span> Ferry</td>
+        <td>~2h</td>
+        <td><span class="price">~€30-40</span> <small>2 pers.</small></td>
+        <td>Seatran Discovery ou Boonsiri · Départ matin · Arrivée Thong Sala (port principal KP)</td>
+        <td><a class="btn-book" href="https://12go.asia/en/ferry/surat-thani/koh-phangan?date=2026-08-08&travelers=2" target="_blank">🔗 12Go.asia</a></td>
+      </tr>
+      <tr class="transit">
+        <td><span class="badge badge-blue">5</span></td>
+        <td>10 août</td>
+        <td><strong>Srithanu → Thong Nai Pan</strong></td>
+        <td><span class="transport-icon">🛵</span> Scooter / Taxi</td>
+        <td>~45 min</td>
+        <td><span class="price">~€5-15</span></td>
+        <td>Traversée de l'île de la côte ouest au nord · Route de montagne (sinueuse) · Taxi recommandé si bagages lourds</td>
+        <td>—</td>
+      </tr>
+      <tr class="transit">
+        <td><span class="badge badge-blue">6</span></td>
+        <td>13 août</td>
+        <td><strong>Koh Phangan → Koh Tao</strong></td>
+        <td><span class="transport-icon">⛴</span> Ferry express</td>
+        <td>~1h30</td>
+        <td><span class="price">~€30-50</span> <small>2 pers.</small></td>
+        <td>Lomprayah High Speed · Départ Thong Sala · Arrivée Mae Haad (Koh Tao) · Matin recommandé (8h30 ou 10h)</td>
+        <td><a class="btn-book" href="https://12go.asia/en/ferry/koh-phangan/koh-tao?date=2026-08-13&travelers=2" target="_blank">🔗 12Go.asia</a></td>
+      </tr>
+      <tr class="transit">
+        <td><span class="badge badge-blue">7</span></td>
+        <td>16 – 17 août</td>
+        <td><strong>Koh Tao → Bangkok</strong></td>
+        <td><span class="transport-icon">⛴✈</span> Ferry + Vol</td>
+        <td>~5-6h total</td>
+        <td><span class="price">~€100-160</span> <small>2 pers.</small></td>
+        <td>Option A : Ferry KT → Chumphon (Lomprayah, 1h30) + Train/Bus → BKK<br>Option B : Ferry → Surat Thani + Vol USM→BKK (Nok Air/AirAsia ~1h)<br><strong>Arrivée Bangkok avant 20h</strong></td>
+        <td><a class="btn-book" href="https://www.lomprayah.com" target="_blank">🔗 Lomprayah</a></td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-gray">8</span></td>
+        <td>19 août — 02h30</td>
+        <td><strong>Bangkok → Paris</strong></td>
+        <td><span class="transport-icon">✈</span> Vol long courrier</td>
+        <td>~11-12h</td>
+        <td><span class="price-total">—</span></td>
+        <td>Départ de Suvarnabhumi (BKK) à 02h30 · Grab depuis Sukhumvit ~30 min · Arriver aéroport avant minuit</td>
+        <td><span class="badge badge-orange">Déjà réservé</span></td>
+      </tr>
+      <tr class="total-row">
+        <td colspan="5"><strong>TOTAL transports sur place (estimation 2 pers.)</strong></td>
+        <td><span class="price">~€310-430</span></td>
+        <td colspan="2"><span style="color:#a8d8ea; font-size:0.82rem;">~€155-215 / pers. (hors vols inter.)</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  Thaïlande 2026 · Yssa &amp; Morgane · Tous les liens ouvrent Booking.com, 12Go.asia ou AirAsia · Genius VIP Niveau 3 appliqué automatiquement
+</div>
+
+</body>
+</html>
