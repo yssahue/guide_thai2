@@ -17,7 +17,7 @@
   /* ── HEADER ── */
   .header {
     text-align: center;
-    margin-bottom: 32px;
+    margin-bottom: 24px;
     color: white;
   }
   .header h1 {
@@ -38,6 +38,36 @@
     font-weight: 700;
     margin-top: 10px;
   }
+
+  /* ── TAB NAVIGATION ── */
+  .tab-nav {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 32px;
+  }
+  .tab-btn {
+    background: rgba(255,255,255,0.12);
+    color: #a8d8ea;
+    border: 2px solid rgba(255,255,255,0.2);
+    padding: 10px 28px;
+    border-radius: 30px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .tab-btn:hover { background: rgba(255,255,255,0.22); color: white; }
+  .tab-btn.active {
+    background: #E56B2E;
+    color: white;
+    border-color: #E56B2E;
+  }
+
+  /* ── TAB CONTENT ── */
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
 
   /* ── SECTION TITLES ── */
   .section-title {
@@ -80,23 +110,17 @@
     text-align: left;
     white-space: nowrap;
   }
-
   tbody tr { transition: background 0.15s; border-bottom: 1px solid #e2e8f0; }
   tbody tr:hover { background: #F0FDFA; }
   tbody tr:last-child { border-bottom: none; }
   td { padding: 11px 14px; font-size: 0.88rem; vertical-align: middle; }
 
-  /* Option continuation rows */
   tr.option-row td {
     background: #F8FAFC;
     border-top: 1px dashed #cbd5e1;
   }
   tr.option-row:hover td { background: #ecfdf5; }
-
-  /* Group separator: bottom border of last option in a group */
   tr.group-end td { border-bottom: 2px solid #cbd5e1; }
-
-  /* transport rows */
   tr.transit td { background: #EFF8FF; }
   tr.transit:hover td { background: #dbeafe; }
 
@@ -109,12 +133,14 @@
     font-weight: 700;
     white-space: nowrap;
   }
-  .badge-green { background: #DCFCE7; color: #15803D; }
-  .badge-blue  { background: #DBEAFE; color: #1D4ED8; }
-  .badge-teal  { background: #CCFBF1; color: #0F766E; }
-  .badge-orange{ background: #FEF3C7; color: #B45309; }
-  .badge-red   { background: #FEE2E2; color: #B91C1C; }
-  .badge-gray  { background: #F1F5F9; color: #475569; }
+  .badge-green  { background: #DCFCE7; color: #15803D; }
+  .badge-blue   { background: #DBEAFE; color: #1D4ED8; }
+  .badge-teal   { background: #CCFBF1; color: #0F766E; }
+  .badge-orange { background: #FEF3C7; color: #B45309; }
+  .badge-red    { background: #FEE2E2; color: #B91C1C; }
+  .badge-gray   { background: #F1F5F9; color: #475569; }
+  .badge-purple { background: #EDE9FE; color: #6D28D9; }
+  .badge-pink   { background: #FCE7F3; color: #BE185D; }
 
   /* ── RATING ── */
   .rating {
@@ -139,20 +165,45 @@
     text-decoration: none; font-size: 0.78rem; font-weight: 700;
     white-space: nowrap;
     transition: background 0.15s;
+    margin-bottom: 4px;
   }
   .btn-book:hover { background: #0E7490; }
   .btn-book.urgent { background: #C0392B; }
   .btn-book.urgent:hover { background: #A93226; }
   .btn-book.muted { background: #94a3b8; }
   .btn-book.muted:hover { background: #64748b; }
+  .btn-map {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: #F1F5F9; color: #475569;
+    padding: 4px 10px; border-radius: 8px;
+    text-decoration: none; font-size: 0.73rem; font-weight: 600;
+    white-space: nowrap;
+    transition: background 0.15s;
+  }
+  .btn-map:hover { background: #e2e8f0; }
 
-  /* ── CITY NAME ── */
+  /* ── CITY / HOTEL NAME ── */
   .city-name { font-weight: 800; font-size: 0.95rem; }
   .city-sub { color: #64748b; font-size: 0.78rem; margin-top: 2px; }
-
-  /* ── HOTEL NAME ── */
   .hotel-name { font-weight: 700; color: #0A4B6B; }
   .hotel-sub { color: #64748b; font-size: 0.78rem; margin-top: 2px; line-height: 1.45; }
+  .hotel-meta { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .ambiance-tag {
+    display: inline-flex; align-items: center; gap: 3px;
+    background: #F0FDF4; color: #15803D;
+    border: 1px solid #BBF7D0;
+    padding: 2px 8px; border-radius: 20px;
+    font-size: 0.7rem; font-weight: 700;
+  }
+  .ambiance-tag.blue { background: #EFF6FF; color: #1D4ED8; border-color: #BFDBFE; }
+  .ambiance-tag.purple { background: #FAF5FF; color: #6D28D9; border-color: #DDD6FE; }
+  .ambiance-tag.orange { background: #FFF7ED; color: #C2410C; border-color: #FED7AA; }
+  .ambiance-tag.teal { background: #F0FDFA; color: #0F766E; border-color: #99F6E4; }
+  .dist-tag {
+    display: inline-flex; align-items: center; gap: 3px;
+    color: #64748b;
+    font-size: 0.7rem;
+  }
 
   /* ── TRANSPORT ICON ── */
   .transport-icon { font-size: 1.2rem; margin-right: 5px; }
@@ -166,15 +217,7 @@
   }
   tr.total-row .price { color: #E56B2E; font-size: 1rem; }
 
-  /* ── FOOTER ── */
-  .footer {
-    text-align: center;
-    color: #a8d8ea;
-    font-size: 0.8rem;
-    margin-top: 16px;
-  }
-
-  /* URGENT tag */
+  /* ── URGENT TAG ── */
   .urgent-tag {
     display: inline-block;
     background: #C0392B;
@@ -189,11 +232,219 @@
     margin-left: 5px;
   }
 
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    color: #a8d8ea;
+    font-size: 0.8rem;
+    margin-top: 16px;
+  }
+
+  /* ═══════════════════════════════
+     GUIDE TAB STYLES
+  ═══════════════════════════════ */
+
+  .guide-wrap {
+    max-width: 1100px;
+    margin: 0 auto 40px;
+  }
+
+  /* Destination card */
+  .dest-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 32px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  }
+
+  /* Destination header */
+  .dest-header {
+    padding: 24px 28px 20px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .dest-header-left { flex: 1; min-width: 200px; }
+  .dest-emoji { font-size: 2.2rem; margin-bottom: 4px; display: block; }
+  .dest-name {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: #0A4B6B;
+    letter-spacing: -0.5px;
+  }
+  .dest-dates {
+    color: #64748b;
+    font-size: 0.9rem;
+    margin-top: 4px;
+  }
+  .dest-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 12px;
+  }
+  .dest-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 13px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .pill-blue   { background: #DBEAFE; color: #1D4ED8; }
+  .pill-green  { background: #DCFCE7; color: #15803D; }
+  .pill-orange { background: #FEF3C7; color: #B45309; }
+  .pill-teal   { background: #CCFBF1; color: #0F766E; }
+  .pill-purple { background: #EDE9FE; color: #6D28D9; }
+  .pill-red    { background: #FEE2E2; color: #B91C1C; }
+  .pill-gray   { background: #F1F5F9; color: #475569; }
+
+  /* Vibe score card */
+  .dest-vibe-box {
+    background: #F8FAFC;
+    border-radius: 14px;
+    padding: 16px 20px;
+    min-width: 180px;
+    text-align: center;
+    border: 1px solid #E2E8F0;
+  }
+  .dest-vibe-box .vibe-label { font-size: 0.7rem; color: #94a3b8; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .dest-vibe-box .vibe-main { font-size: 1.1rem; font-weight: 900; color: #0A4B6B; }
+  .dest-vibe-box .vibe-sub { font-size: 0.75rem; color: #64748b; margin-top: 4px; }
+
+  /* Section divider */
+  .guide-divider {
+    height: 1px;
+    background: #E2E8F0;
+    margin: 0 28px;
+  }
+
+  /* Guide sections */
+  .guide-section {
+    padding: 20px 28px;
+  }
+  .guide-section-title {
+    font-size: 0.78rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #0D9488;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .guide-section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #E2E8F0;
+  }
+
+  /* Neighborhood cards */
+  .quartiers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .quartier-card {
+    background: #F8FAFC;
+    border-radius: 12px;
+    padding: 14px 16px;
+    border-left: 4px solid #0D9488;
+  }
+  .quartier-card.orange { border-left-color: #E56B2E; }
+  .quartier-card.purple { border-left-color: #7C3AED; }
+  .quartier-card.blue   { border-left-color: #1D4ED8; }
+  .quartier-card.gold   { border-left-color: #D97706; }
+  .quartier-card.pink   { border-left-color: #DB2777; }
+  .quartier-name {
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: #0A4B6B;
+    margin-bottom: 4px;
+  }
+  .quartier-vibe {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #0D9488;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .quartier-desc {
+    font-size: 0.82rem;
+    color: #475569;
+    line-height: 1.55;
+  }
+
+  /* Activities grid */
+  .activities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .activity-col {
+    background: #F8FAFC;
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .activity-col-title {
+    font-size: 0.75rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #64748b;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .activity-item {
+    font-size: 0.82rem;
+    color: #334155;
+    padding: 5px 0;
+    border-bottom: 1px solid #E9EFF5;
+    line-height: 1.4;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .activity-item:last-child { border-bottom: none; }
+  .activity-item::before { content: '▸'; color: #0D9488; font-size: 0.65rem; margin-top: 3px; flex-shrink: 0; }
+
+  /* Tips */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .tip-item {
+    background: #FFF7ED;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 0.82rem;
+    color: #431407;
+    border-left: 3px solid #E56B2E;
+    line-height: 1.5;
+  }
+  .tip-item strong { color: #C2410C; }
+  .tip-item.blue { background: #EFF6FF; color: #1E3A5F; border-left-color: #1D4ED8; }
+  .tip-item.blue strong { color: #1D4ED8; }
+  .tip-item.green { background: #F0FDF4; color: #14532D; border-left-color: #16A34A; }
+  .tip-item.green strong { color: #15803D; }
+
   /* ── RESPONSIVE ── */
   @media (max-width: 700px) {
     .header h1 { font-size: 1.4rem; }
     td, th { padding: 8px 8px; }
     .btn-book { padding: 4px 8px; font-size: 0.72rem; }
+    .dest-name { font-size: 1.2rem; }
+    .quartiers-grid, .activities-grid, .tips-grid { grid-template-columns: 1fr; }
+    .guide-section { padding: 16px 16px; }
   }
 </style>
 </head>
@@ -205,6 +456,17 @@
   <p>Yssa &amp; Morgane — 29 juillet → 19 août</p>
   <div class="pill">21 jours · 19 nuits · Options à confirmer</div>
 </div>
+
+<!-- TAB NAVIGATION -->
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="switchTab('recap')">📋 Récap Voyage</button>
+  <button class="tab-btn" onclick="switchTab('guide')">🗺 Guide Destinations</button>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TAB 1 : RÉCAP
+═══════════════════════════════════════════ -->
+<div id="tab-recap" class="tab-panel active">
 
 <!-- TABLE 1 : HÉBERGEMENTS -->
 <div class="section-title"><div class="num">1</div> Hébergements — Options par destination</div>
@@ -236,19 +498,33 @@
         <td>
           <div class="hotel-name">✨ Jasmine 59 Hotel Thonglor Bangkok</div>
           <div class="hotel-sub">2 piscines · Sauna · Spa · Jacuzzi · Vue sur la ville · Studio 33m² ou Chambre 45m² · Genius -10%</div>
+          <div class="hotel-meta">
+            <span class="ambiance-tag blue">🌆 Urbain & Branché</span>
+            <span class="dist-tag">📍 5 min BTS Thonglor · 10 min Ekamai</span>
+          </div>
         </td>
         <td><span class="rating">9.0</span></td>
         <td><span class="price">€124</span><span class="price-sub">Studio (non-remb.) · €141 annul. gratuite</span></td>
-        <td><a class="btn-book" href="https://www.booking.com/hotel/th/jasmine-exclusive-59.fr.html?checkin=2026-07-30&checkout=2026-08-01&group_adults=2" target="_blank">🔗 Booking</a></td>
+        <td>
+          <a class="btn-book" href="https://www.booking.com/hotel/th/jasmine-exclusive-59.fr.html?checkin=2026-07-30&checkout=2026-08-01&group_adults=2" target="_blank">🔗 Booking</a>
+          <a class="btn-map" href="https://maps.google.com/?q=Jasmine+59+Hotel+Thonglor+Bangkok" target="_blank">📍 Maps</a>
+        </td>
       </tr>
       <tr class="option-row group-end">
         <td>
           <div class="hotel-name">The Park Nine Hotel Srinakarin</div>
           <div class="hotel-sub">Jardin tropical · 2 piscines · Studio 55m² · Près aéroport BKK · PDJ superbe inclus · Genius -10%</div>
+          <div class="hotel-meta">
+            <span class="ambiance-tag green">🌿 Resort calme</span>
+            <span class="dist-tag">📍 30 min du centre · idéal J1 post-vol</span>
+          </div>
         </td>
         <td><span class="rating">9.1</span></td>
         <td><span class="price">€111</span><span class="price-sub">Studio (non-remb.) · €121 avec PDJ</span></td>
-        <td><a class="btn-book" href="https://www.booking.com/hotel/th/the-park-9-a-living-serviced-residence.fr.html?checkin=2026-07-30&checkout=2026-08-01&group_adults=2" target="_blank">🔗 Booking</a></td>
+        <td>
+          <a class="btn-book" href="https://www.booking.com/hotel/th/the-park-9-a-living-serviced-residence.fr.html?checkin=2026-07-30&checkout=2026-08-01&group_adults=2" target="_blank">🔗 Booking</a>
+          <a class="btn-map" href="https://maps.google.com/?q=The+Park+Nine+Hotel+Srinakarin+Bangkok" target="_blank">📍 Maps</a>
+        </td>
       </tr>
 
       <!-- ═══ CHIANG MAI ═══ -->
@@ -263,19 +539,33 @@
         <td>
           <div class="hotel-name">✨ Thai Akara – Lanna Boutique Hotel</div>
           <div class="hotel-sub">Piscine chauffée · SDB incroyable · PDJ superbe inclus · Taxi aéroport gratuit · Architecture Lanna · Genius -24%</div>
+          <div class="hotel-meta">
+            <span class="ambiance-tag purple">🏛 Culturel & Design</span>
+            <span class="dist-tag">📍 10 min à pied Wat Phra Singh · 5 min Sunday Market</span>
+          </div>
         </td>
         <td><span class="rating gold">9.3 ⭐</span></td>
         <td><span class="price">€249</span><span class="price-sub">3 nuits + PDJ (non-remb.) · €283 annul. gratuite</span></td>
-        <td><a class="btn-book" href="https://www.booking.com/hotel/th/thai-akara-lanna-boutqiue.fr.html?checkin=2026-08-02&checkout=2026-08-05&group_adults=2" target="_blank">🔗 Booking</a></td>
+        <td>
+          <a class="btn-book" href="https://www.booking.com/hotel/th/thai-akara-lanna-boutqiue.fr.html?checkin=2026-08-02&checkout=2026-08-05&group_adults=2" target="_blank">🔗 Booking</a>
+          <a class="btn-map" href="https://maps.google.com/?q=Thai+Akara+Lanna+Boutique+Hotel+Chiang+Mai" target="_blank">📍 Maps</a>
+        </td>
       </tr>
       <tr class="option-row group-end">
         <td>
           <div class="hotel-name">✨ El Barrio Lanna</div>
           <div class="hotel-sub">Vue montagne · PDJ buffet gratuit (Genius) · Piscine · Taxi aéroport gratuit · Genius -20%</div>
+          <div class="hotel-meta">
+            <span class="ambiance-tag blue">🌄 Vue montagne</span>
+            <span class="dist-tag">📍 15 min Old City · calme résidentiel</span>
+          </div>
         </td>
         <td><span class="rating">8.9</span></td>
         <td><span class="price">€250</span><span class="price-sub">Deluxe + PDJ incl. (non-remb.) · €257 annul. gratuite</span></td>
-        <td><a class="btn-book" href="https://www.booking.com/hotel/th/el-barrio-lanna.fr.html?checkin=2026-08-02&checkout=2026-08-05&group_adults=2" target="_blank">🔗 Booking</a></td>
+        <td>
+          <a class="btn-book" href="https://www.booking.com/hotel/th/el-barrio-lanna.fr.html?checkin=2026-08-02&checkout=2026-08-05&group_adults=2" target="_blank">🔗 Booking</a>
+          <a class="btn-map" href="https://maps.google.com/?q=El+Barrio+Lanna+Chiang+Mai" target="_blank">📍 Maps</a>
+        </td>
       </tr>
 
       <!-- ═══ KHAO SOK ═══ -->
@@ -290,19 +580,33 @@
         <td>
           <div class="hotel-name">✨ Khaosok Sunset Resort</div>
           <div class="hotel-sub">Maisonnettes de charme · Piscine · 800m du parc · Snacks &amp; boissons inclus · Genius -19%</div>
+          <div class="hotel-meta">
+            <span class="ambiance-tag green">🌿 Nature & Jungle</span>
+            <span class="dist-tag">📍 800m entrée parc · 5 min village à pied</span>
+          </div>
         </td>
         <td><span class="rating gold">9.6 🏆</span></td>
         <td><span class="price">€157</span><span class="price-sub">2 nuits · annulation gratuite</span></td>
-        <td><a class="btn-book" href="https://www.booking.com/hotel/th/khaosok-sunset-resort.fr.html?checkin=2026-08-05&checkout=2026-08-07&group_adults=2" target="_blank">🔗 Booking</a></td>
+        <td>
+          <a class="btn-book" href="https://www.booking.com/hotel/th/khaosok-sunset-resort.fr.html?checkin=2026-08-05&checkout=2026-08-07&group_adults=2" target="_blank">🔗 Booking</a>
+          <a class="btn-map" href="https://maps.google.com/?q=Khaosok+Sunset+Resort+Khao+Sok" target="_blank">📍 Maps</a>
+        </td>
       </tr>
       <tr class="option-row group-end">
         <td>
           <div class="hotel-name">Khao Sok River &amp; Jungle Resort</div>
           <div class="hotel-sub">En bord de rivière · PDJ inclus · 400m du parc · Excursions sur place · Genius -10%</div>
+          <div class="hotel-meta">
+            <span class="ambiance-tag teal">🏞 Rivière & Aventure</span>
+            <span class="dist-tag">📍 400m entrée parc · sur la Sok River</span>
+          </div>
         </td>
         <td><span class="rating">8.6</span></td>
         <td><span class="price">€85</span><span class="price-sub">2 nuits + PDJ · annulation gratuite</span></td>
-        <td><a class="btn-book" href="https://www.booking.com/hotel/th/khaosok-river-amp-jungle-resort.fr.html?checkin=2026-08-05&checkout=2026-08-07&group_adults=2" target="_blank">🔗 Booking</a></td>
+        <td>
+          <a class="btn-book" href="https://www.booking.com/hotel/th/khaosok-river-amp-jungle-resort.fr.html?checkin=2026-08-05&checkout=2026-08-07&group_adults=2" target="_blank">🔗 Booking</a>
+          <a class="btn-map" href="https://maps.google.com/?q=Khao+Sok+River+Jungle+Resort" target="_blank">📍 Maps</a>
+        </td>
       </tr>
 
       <!-- ═══ SURAT THANI (transit) ═══ -->
@@ -317,10 +621,17 @@
         <td>
           <div class="hotel-name">Blu Monkey Hotel</div>
           <div class="hotel-sub">Transit · AC · Proche gare ferry</div>
+          <div class="hotel-meta">
+            <span class="ambiance-tag" style="background:#F1F5F9;color:#475569;border-color:#CBD5E1;">🚌 Transit pratique</span>
+            <span class="dist-tag">📍 10 min terminal ferry</span>
+          </div>
         </td>
         <td><span class="rating">8.3</span></td>
         <td><span class="price">~€45</span></td>
-        <td><a class="btn-book" href="https://www.booking.com/searchresults.fr.html?ss=Surat+Thani&checkin=2026-08-07&checkout=2026-08-08&group_adults=2&nflt=review_score%3D80" target="_blank">🔗 Booking</a></td>
+        <td>
+          <a class="btn-book" href="https://www.booking.com/searchresults.fr.html?ss=Surat+Thani&checkin=2026-08-07&checkout=2026-08-08&group_adults=2&nflt=review_score%3D80" target="_blank">🔗 Booking</a>
+          <a class="btn-map" href="https://maps.google.com/?q=Blu+Monkey+Hotel+Surat+Thani" target="_blank">📍 Maps</a>
+        </td>
       </tr>
 
       <!-- ═══ KOH PHANGAN CÔTE OUEST ═══ -->
@@ -335,37 +646,65 @@
         <td>
           <div class="hotel-name">✨ Sense Asia</div>
           <div class="hotel-sub">Haad Tian · Bord de plage privée · Couchers de soleil · Seaview Bungalow · Piscine · Genius -11%</div>
+          <div class="hotel-meta">
+            <span class="ambiance-tag">🌅 Romantique & Sunset</span>
+            <span class="dist-tag">📍 Haad Tian · plage privée · 20 min Srithanu</span>
+          </div>
         </td>
         <td><span class="rating">8.9</span></td>
         <td><span class="price">€95</span><span class="price-sub">Seaview Bungalow · annul. gratuite</span></td>
-        <td><a class="btn-book" href="https://www.booking.com/hotel/th/senseasia-ko-phangan.fr.html?checkin=2026-08-08&checkout=2026-08-10&group_adults=2" target="_blank">🔗 Booking</a></td>
+        <td>
+          <a class="btn-book" href="https://www.booking.com/hotel/th/senseasia-ko-phangan.fr.html?checkin=2026-08-08&checkout=2026-08-10&group_adults=2" target="_blank">🔗 Booking</a>
+          <a class="btn-map" href="https://maps.google.com/?q=Sense+Asia+Koh+Phangan" target="_blank">📍 Maps</a>
+        </td>
       </tr>
       <tr class="option-row">
         <td>
           <div class="hotel-name">✨ Kalulushi Bungalows</div>
           <div class="hotel-sub">Haad Pleayleam · Écolodge bambou · Vue mer depuis hauteurs · Piscine infinity eau salée · Plage privée · Genius -5%</div>
+          <div class="hotel-meta">
+            <span class="ambiance-tag green">🌿 Éco & Perché</span>
+            <span class="dist-tag">📍 Haad Pleayleam · 10 min Srithanu · vue mer 180°</span>
+          </div>
         </td>
         <td><span class="rating">8.8</span></td>
         <td><span class="price">€163</span><span class="price-sub">Bungalow Deluxe · annul. gratuite</span></td>
-        <td><a class="btn-book" href="https://www.booking.com/hotel/th/kalalushi-bungalows.fr.html?checkin=2026-08-08&checkout=2026-08-10&group_adults=2" target="_blank">🔗 Booking</a></td>
+        <td>
+          <a class="btn-book" href="https://www.booking.com/hotel/th/kalalushi-bungalows.fr.html?checkin=2026-08-08&checkout=2026-08-10&group_adults=2" target="_blank">🔗 Booking</a>
+          <a class="btn-map" href="https://maps.google.com/?q=Kalulushi+Bungalows+Koh+Phangan" target="_blank">📍 Maps</a>
+        </td>
       </tr>
       <tr class="option-row">
         <td>
           <div class="hotel-name">✨ Phangan Akuna</div>
           <div class="hotel-sub">Srithanu · Bordure de jungle · Grande piscine · Studio 35m² ou Villa 40m² · Très calme · Genius -10%</div>
+          <div class="hotel-meta">
+            <span class="ambiance-tag purple">🧘 Wellness & Calme</span>
+            <span class="dist-tag">📍 Srithanu centre · 5 min restaurants yoga</span>
+          </div>
         </td>
         <td><span class="rating">8.7</span></td>
         <td><span class="price">€127</span><span class="price-sub">Studio (non-remb.) · €144 annul. gratuite</span></td>
-        <td><a class="btn-book" href="https://www.booking.com/hotel/th/phangan-akuna.fr.html?checkin=2026-08-08&checkout=2026-08-10&group_adults=2" target="_blank">🔗 Booking</a></td>
+        <td>
+          <a class="btn-book" href="https://www.booking.com/hotel/th/phangan-akuna.fr.html?checkin=2026-08-08&checkout=2026-08-10&group_adults=2" target="_blank">🔗 Booking</a>
+          <a class="btn-map" href="https://maps.google.com/?q=Phangan+Akuna+Srithanu+Koh+Phangan" target="_blank">📍 Maps</a>
+        </td>
       </tr>
       <tr class="option-row group-end">
         <td>
           <div class="hotel-name">Tiki Beach Koh Phangan</div>
           <div class="hotel-sub">Baan Tai · En bord de plage · 2 piscines · Plage privée · Bungalow jardin · Genius -33%</div>
+          <div class="hotel-meta">
+            <span class="ambiance-tag blue">🏖 Plage directe</span>
+            <span class="dist-tag">📍 Baan Tai · 15 min Thong Sala (port)</span>
+          </div>
         </td>
         <td><span class="rating">8.3</span></td>
         <td><span class="price">€90</span><span class="price-sub">Bungalow Jardin · annul. gratuite</span></td>
-        <td><a class="btn-book" href="https://www.booking.com/hotel/th/tiki-beach-koh-phangan.fr.html?checkin=2026-08-08&checkout=2026-08-10&group_adults=2" target="_blank">🔗 Booking</a></td>
+        <td>
+          <a class="btn-book" href="https://www.booking.com/hotel/th/tiki-beach-koh-phangan.fr.html?checkin=2026-08-08&checkout=2026-08-10&group_adults=2" target="_blank">🔗 Booking</a>
+          <a class="btn-map" href="https://maps.google.com/?q=Tiki+Beach+Koh+Phangan+Baan+Tai" target="_blank">📍 Maps</a>
+        </td>
       </tr>
 
       <!-- ═══ KOH PHANGAN THONG NAI PAN (URGENT) ═══ -->
@@ -380,13 +719,20 @@
         <td>
           <div class="hotel-name">Thong Nai Pan Beach Residence ⭐</div>
           <div class="hotel-sub">Bungalow 27m² · Balcon vue mer · Plage privée · Genius -15%</div>
+          <div class="hotel-meta">
+            <span class="ambiance-tag">🌊 Plage sauvage & Nature</span>
+            <span class="dist-tag">📍 Sur la plage de Thong Nai Pan Yai · nord de l'île</span>
+          </div>
         </td>
         <td><span class="rating">8.5</span></td>
         <td>
           <span class="price">€220</span>
           <span class="urgent-tag">⚡ 2 restants</span>
         </td>
-        <td><a class="btn-book urgent" href="https://www.booking.com/hotel/th/central-cottage-resort.fr.html?checkin=2026-08-10&checkout=2026-08-13&group_adults=2" target="_blank">⚡ URGENT</a></td>
+        <td>
+          <a class="btn-book urgent" href="https://www.booking.com/hotel/th/central-cottage-resort.fr.html?checkin=2026-08-10&checkout=2026-08-13&group_adults=2" target="_blank">⚡ URGENT</a>
+          <a class="btn-map" href="https://maps.google.com/?q=Thong+Nai+Pan+Beach+Residence+Koh+Phangan" target="_blank">📍 Maps</a>
+        </td>
       </tr>
 
       <!-- ═══ KOH TAO ═══ -->
@@ -401,19 +747,33 @@
         <td>
           <div class="hotel-name">✨ The Tarna Align Resort</div>
           <div class="hotel-sub">Hilltop · Vue mer panoramique depuis la SDB · Piscine · PDJ inclus · Navette Sairee Beach 5×/jour · Genius -10%</div>
+          <div class="hotel-meta">
+            <span class="ambiance-tag purple">🏔 Perché & Vue panoramique</span>
+            <span class="dist-tag">📍 Hilltop · 10 min navette Sairee · 5 min Mae Haad</span>
+          </div>
         </td>
         <td><span class="rating">8.0</span></td>
         <td><span class="price">€417</span><span class="price-sub">4 nuits (non-remb.) · €506 annul. gratuite</span></td>
-        <td><a class="btn-book" href="https://www.booking.com/hotel/th/the-tarna-align-resort.fr.html?checkin=2026-08-13&checkout=2026-08-17&group_adults=2" target="_blank">🔗 Booking</a></td>
+        <td>
+          <a class="btn-book" href="https://www.booking.com/hotel/th/the-tarna-align-resort.fr.html?checkin=2026-08-13&checkout=2026-08-17&group_adults=2" target="_blank">🔗 Booking</a>
+          <a class="btn-map" href="https://maps.google.com/?q=The+Tarna+Align+Resort+Koh+Tao" target="_blank">📍 Maps</a>
+        </td>
       </tr>
       <tr class="option-row group-end">
         <td>
           <div class="hotel-name">Sunrise Koh Tao</div>
           <div class="hotel-sub">Mae Haad · En bord de plage · Terrasse vue mer · Proprio francophone Jun · Restaurant &amp; bar sur place · 1591 avis</div>
+          <div class="hotel-meta">
+            <span class="ambiance-tag orange">🤿 Plongeurs & Backpackers</span>
+            <span class="dist-tag">📍 Mae Haad beach · 10 min Sairee à pied</span>
+          </div>
         </td>
         <td><span class="rating">8.6</span></td>
         <td><span class="price">€158</span><span class="price-sub">Dortoir ×2 pers. / 4 nuits · annul. gratuite</span></td>
-        <td><a class="btn-book" href="https://www.booking.com/hotel/th/sunrise-koh-tao.fr.html?checkin=2026-08-13&checkout=2026-08-17&group_adults=2" target="_blank">🔗 Booking</a></td>
+        <td>
+          <a class="btn-book" href="https://www.booking.com/hotel/th/sunrise-koh-tao.fr.html?checkin=2026-08-13&checkout=2026-08-17&group_adults=2" target="_blank">🔗 Booking</a>
+          <a class="btn-map" href="https://maps.google.com/?q=Sunrise+Koh+Tao+Mae+Haad" target="_blank">📍 Maps</a>
+        </td>
       </tr>
 
       <!-- ═══ BANGKOK RETOUR ═══ -->
@@ -428,24 +788,38 @@
         <td>
           <div class="hotel-name">Somerset Sukhumvit 71 Bangkok</div>
           <div class="hotel-sub">Wattana · Résidence de standing · <span style="color:#B91C1C;font-weight:700">⚠ Plus disponible ces dates sur Booking</span></div>
+          <div class="hotel-meta">
+            <span class="ambiance-tag blue">🏢 Résidence standing</span>
+            <span class="dist-tag">📍 BTS Phra Khanong · Sukhumvit 71</span>
+          </div>
         </td>
         <td><span class="rating">8.5</span></td>
         <td><span class="price-na">Complet</span><span class="price-sub">17–19 août indispo</span></td>
-        <td><a class="btn-book muted" href="https://www.booking.com/searchresults.fr.html?ss=somerset+sukhumvit+71+bangkok&checkin=2026-08-17&checkout=2026-08-19&group_adults=2" target="_blank">🔗 Voir</a></td>
+        <td>
+          <a class="btn-book muted" href="https://www.booking.com/searchresults.fr.html?ss=somerset+sukhumvit+71+bangkok&checkin=2026-08-17&checkout=2026-08-19&group_adults=2" target="_blank">🔗 Voir</a>
+          <a class="btn-map" href="https://maps.google.com/?q=Somerset+Sukhumvit+71+Bangkok" target="_blank">📍 Maps</a>
+        </td>
       </tr>
       <tr class="option-row group-end">
         <td>
           <div class="hotel-name">✨ Jasmine 59 Hotel Thonglor Bangkok</div>
           <div class="hotel-sub">Thonglor · 2 piscines · Sauna · Chambre 45m² ou Suite Junior · Genius -10% · ✅ Disponible ces dates</div>
+          <div class="hotel-meta">
+            <span class="ambiance-tag blue">🌆 Urbain & Rooftop</span>
+            <span class="dist-tag">📍 BTS Thonglor · 5 min meilleurs restaurants Bangkok</span>
+          </div>
         </td>
         <td><span class="rating">9.0</span></td>
         <td><span class="price">€150</span><span class="price-sub">Chambre Double 45m² · annul. gratuite</span></td>
-        <td><a class="btn-book" href="https://www.booking.com/hotel/th/jasmine-exclusive-59.fr.html?checkin=2026-08-17&checkout=2026-08-19&group_adults=2" target="_blank">🔗 Booking</a></td>
+        <td>
+          <a class="btn-book" href="https://www.booking.com/hotel/th/jasmine-exclusive-59.fr.html?checkin=2026-08-17&checkout=2026-08-19&group_adults=2" target="_blank">🔗 Booking</a>
+          <a class="btn-map" href="https://maps.google.com/?q=Jasmine+59+Hotel+Thonglor+Bangkok" target="_blank">📍 Maps</a>
+        </td>
       </tr>
 
       <!-- TOTAL -->
       <tr class="total-row">
-        <td colspan="6"><strong>TOTAL hébergements (2 personnes) · Options à confirmer demain</strong></td>
+        <td colspan="6"><strong>TOTAL hébergements (2 personnes) · Options à confirmer</strong></td>
         <td><span class="price">à confirmer</span></td>
         <td><span style="color:#a8d8ea; font-size:0.82rem;">selon vos choix</span></td>
       </tr>
@@ -579,10 +953,618 @@
   </table>
 </div>
 
+</div><!-- end tab-recap -->
+
+
+<!-- ═══════════════════════════════════════════
+     TAB 2 : GUIDE DESTINATIONS
+═══════════════════════════════════════════ -->
+<div id="tab-guide" class="tab-panel">
+<div class="guide-wrap">
+
+  <!-- ═══ 1. BANGKOK ═══ -->
+  <div class="dest-card">
+    <div class="dest-header">
+      <div class="dest-header-left">
+        <span class="dest-emoji">🏙</span>
+        <div class="dest-name">Bangkok</div>
+        <div class="dest-dates">30 juil – 1 août · retour 17-19 août · Quartier Thonglor / Sukhumvit</div>
+        <div class="dest-pills">
+          <span class="dest-pill pill-blue">✈ Arrivée internationale</span>
+          <span class="dest-pill pill-orange">🌡 32°C · Humide</span>
+          <span class="dest-pill pill-teal">💸 €30-60/pers./jour</span>
+          <span class="dest-pill pill-purple">🌆 Mégapole 11M hab.</span>
+          <span class="dest-pill pill-green">🚇 BTS + MRT + Grab</span>
+        </div>
+      </div>
+      <div class="dest-vibe-box">
+        <div class="vibe-label">Ambiance</div>
+        <div class="vibe-main">Énergie & Contraste</div>
+        <div class="vibe-sub">Temples vs rooftops<br>Marchés vs malls</div>
+      </div>
+    </div>
+
+    <div class="guide-divider"></div>
+    <div class="guide-section">
+      <div class="guide-section-title">⚡ L'essentiel en 30 secondes</div>
+      <div class="tips-grid">
+        <div class="tip-item blue"><strong>Déplacements :</strong> BTS Skytrain (climatisé, rapide) + Grab (taxi appli, ~€2-4 en ville). Évitez les tuk-tuks pour longs trajets.</div>
+        <div class="tip-item blue"><strong>Thonglor (votre zone) :</strong> Le quartier le plus branché de Bangkok. Restaurants gastronomiques, rooftops, bars trendy, expats. Pas de temples — c'est voulu.</div>
+        <div class="tip-item green"><strong>Août = saison des pluies :</strong> Averses courtes l'après-midi. Prenez un imperméable léger. La chaleur reste intense.</div>
+        <div class="tip-item"><strong>Budget repas :</strong> Street food = €1-3. Resto correct = €8-15. Gastronomique = €25+. Eau en bouteille partout (~€0.30).</div>
+      </div>
+    </div>
+
+    <div class="guide-divider"></div>
+    <div class="guide-section">
+      <div class="guide-section-title">🗺 Quartiers à connaître</div>
+      <div class="quartiers-grid">
+        <div class="quartier-card orange">
+          <div class="quartier-name">Thonglor / Ekkamai</div>
+          <div class="quartier-vibe">Branché · Gastronomique</div>
+          <div class="quartier-desc">Le quartier le plus in de Bangkok. Concentration de restaurants étoilés, rooftop bars, cafés de spécialité, galeries d'art et boutiques de créateurs. BTS Thonglor (E6) et Ekkamai (E7). C'est là que vous dormez — profitez-en le soir.</div>
+        </div>
+        <div class="quartier-card gold">
+          <div class="quartier-name">Siam / Silom</div>
+          <div class="quartier-vibe">Shopping · Business</div>
+          <div class="quartier-desc">Cœur commercial de Bangkok. MBK, Siam Paragon, Siam Discovery, CentralWorld — tous à 5 min à pied. Pratique pour les achats de dernière minute. Silom = quartier des affaires + Patpong Night Market.</div>
+        </div>
+        <div class="quartier-card">
+          <div class="quartier-name">Rattanakosin (Old BKK)</div>
+          <div class="quartier-vibe">Temples · Histoire</div>
+          <div class="quartier-desc">Le Bangkok historique. Grand Palais, Wat Pho (Bouddha couché), Wat Arun (Temple de l'Aurore), Khao San Road. Prenez le ferry sur le Chao Phraya. Arrivez avant 9h en été pour éviter chaleur + foule.</div>
+        </div>
+        <div class="quartier-card blue">
+          <div class="quartier-name">Yaowarat (Chinatown)</div>
+          <div class="quartier-vibe">Street food · Nuit</div>
+          <div class="quartier-desc">Indispensable le soir. Rues entières de street food : dim sum, fruits de mer grillés, durian, desserts thaïs. Plus animé après 18h. Alcool pas servi partout (quartier chinois). Prenez un Grab.</div>
+        </div>
+        <div class="quartier-card purple">
+          <div class="quartier-name">Ari / Phahon Yothin</div>
+          <div class="quartier-vibe">Local · Hipster</div>
+          <div class="quartier-desc">Moins touristique que Thonglor, plus abordable. Cafés indés, petits restaurants locaux, vie de quartier authentique. Bonne alternative pour déjeuner sans les prix premium de Thonglor.</div>
+        </div>
+        <div class="quartier-card pink">
+          <div class="quartier-name">Chatuchak</div>
+          <div class="quartier-vibe">Marché · Artisanat</div>
+          <div class="quartier-desc">Le plus grand marché d'Asie du Sud-Est (35 sections, 8000 stands). Ouvert uniquement samedi et dimanche 9h-18h. Vêtements, déco, vintage, plantes, nourriture. Arrivez avant 11h — il fait très chaud.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="guide-divider"></div>
+    <div class="guide-section">
+      <div class="guide-section-title">🎯 Activités par type</div>
+      <div class="activities-grid">
+        <div class="activity-col">
+          <div class="activity-col-title">🏛 Culture & Temples</div>
+          <div class="activity-item">Grand Palais + Wat Phra Kaew — prévoir 2-3h, entrée ~€15</div>
+          <div class="activity-item">Wat Pho — Bouddha couché 46m, massage thaï sur place</div>
+          <div class="activity-item">Wat Arun — traversez le Chao Phraya en bateau (€0.30)</div>
+          <div class="activity-item">Musée Jim Thompson — villa de soie thaïe, très belle</div>
+          <div class="activity-item">Wat Saket (Golden Mount) — vue panoramique</div>
+        </div>
+        <div class="activity-col">
+          <div class="activity-col-title">🍜 Food & Marchés</div>
+          <div class="activity-item">Yaowarat (Chinatown) le soir — meilleure street food de Bangkok</div>
+          <div class="activity-item">Or Tor Kor Market — marché haut de gamme fruits exotiques</div>
+          <div class="activity-item">Talad Neon Night Market — street food + shopping nocturne</div>
+          <div class="activity-item">Cours de cuisine thaïe (demi-journée, ~€35/pers.)</div>
+          <div class="activity-item">Chatuchak Weekend Market — sam/dim uniquement</div>
+        </div>
+        <div class="activity-col">
+          <div class="activity-col-title">🌆 Bars & Rooftops</div>
+          <div class="activity-item">Octave Rooftop — Marriott Sukhumvit, vue 360° imprenable</div>
+          <div class="activity-item">Moon Bar — Banyan Tree, un des plus hauts de Bangkok</div>
+          <div class="activity-item">Above Eleven — Sukhumvit 11, chill + view</div>
+          <div class="activity-item">Smalls Bar (Sukhumvit 26) — bar à cocktails local trendy</div>
+          <div class="activity-item">IRON BALLS — gin distillery / bar Thonglor</div>
+        </div>
+        <div class="activity-col">
+          <div class="activity-col-title">🛍 Shopping</div>
+          <div class="activity-item">Siam Paragon / CentralWorld — grands magasins premium</div>
+          <div class="activity-item">MBK Center — électronique, copies, souvenirs</div>
+          <div class="activity-item">Platinum Fashion Mall — vêtements en gros, prix mini</div>
+          <div class="activity-item">Terminal 21 — chaque étage = une ville du monde, fun</div>
+          <div class="activity-item">Asiatique The Riverfront — shopping + spectacles le soir</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="guide-divider"></div>
+    <div class="guide-section">
+      <div class="guide-section-title">💡 Tips pratiques</div>
+      <div class="tips-grid">
+        <div class="tip-item blue"><strong>Grab obligatoire :</strong> L'appli de taxi thaïlandaise. Toujours moins cher que les taxis de rue qui refusent le compteur. Fonctionne 24h/24.</div>
+        <div class="tip-item"><strong>Code vestimentaire temples :</strong> Épaules et genoux couverts obligatoires (Grand Palais strict). Emportez un sarong léger.</div>
+        <div class="tip-item green"><strong>Repas du retour (17-19 août) :</strong> Profitez pour faire les dernier achats, restaurants gastronomiques et le fameux rooftop. C'est vos dernières nuits thaïes !</div>
+        <div class="tip-item blue"><strong>Retour aéroport :</strong> Vol 02h30 → partez avec Grab vers 23h30-00h. Comptez 30-45 min depuis Sukhumvit selon trafic nocturne.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 2. CHIANG MAI ═══ -->
+  <div class="dest-card">
+    <div class="dest-header">
+      <div class="dest-header-left">
+        <span class="dest-emoji">🏔</span>
+        <div class="dest-name">Chiang Mai</div>
+        <div class="dest-dates">2 – 5 août · 3 nuits · Vieille ville / Phra Sing</div>
+        <div class="dest-pills">
+          <span class="dest-pill pill-blue">🚂 Arrivée train de nuit</span>
+          <span class="dest-pill pill-orange">🌡 29°C · Humide</span>
+          <span class="dest-pill pill-teal">💸 €25-50/pers./jour</span>
+          <span class="dest-pill pill-green">🐘 Éléphants éthiques</span>
+          <span class="dest-pill pill-purple">🏛 300+ temples</span>
+        </div>
+      </div>
+      <div class="dest-vibe-box">
+        <div class="vibe-label">Ambiance</div>
+        <div class="vibe-main">Spirituel & Créatif</div>
+        <div class="vibe-sub">Lanna culture<br>Cafés + artisanat</div>
+      </div>
+    </div>
+
+    <div class="guide-divider"></div>
+    <div class="guide-section">
+      <div class="guide-section-title">⚡ L'essentiel en 30 secondes</div>
+      <div class="tips-grid">
+        <div class="tip-item blue"><strong>Vieille ville (Old City) :</strong> Carré ceint de douves et remparts. Temples, cafés, restos. Tout se fait à pied ou en songthaew (pickup rouge, ~€1).</div>
+        <div class="tip-item"><strong>Scooter recommandé :</strong> Pour sortir de la vieille ville (Doi Suthep, Nimman, marchés). Location ~€5-8/jour. Permis moto requis techniquement.</div>
+        <div class="tip-item green"><strong>Meilleur moment Chiang Mai :</strong> Août = saison des pluies mais la végétation est luxuriante. Jungle encore plus verte. Chutes d'eau à plein régime.</div>
+        <div class="tip-item orange"><strong>Sunday Walking Street :</strong> Chaque dimanche soir sur Wualai Road. Artisanat, street food, performances. Incontournable si vous y êtes dimanche (vous arrivez un dimanche !).</div>
+      </div>
+    </div>
+
+    <div class="guide-divider"></div>
+    <div class="guide-section">
+      <div class="guide-section-title">🗺 Quartiers à connaître</div>
+      <div class="quartiers-grid">
+        <div class="quartier-card">
+          <div class="quartier-name">Old City (Vieille Ville)</div>
+          <div class="quartier-vibe">Temples · Histoire · Backpackers</div>
+          <div class="quartier-desc">Le cœur historique carré, entouré de douves. Concentration de temples dont Wat Chedi Luang et Wat Phra Singh. Nombreux guest houses, cafés, restos. Votre hôtel (Thai Akara ou El Barrio) est ici ou tout proche.</div>
+        </div>
+        <div class="quartier-card gold">
+          <div class="quartier-name">Nimmanhaemin (Nimman)</div>
+          <div class="quartier-vibe">Cafés · Artsy · Expats</div>
+          <div class="quartier-desc">Le quartier hipster/créatif de Chiang Mai. Dizaines de cafés de spécialité, galeries d'art, boutiques de designers thaïs, restaurants branchés. One Nimman est le mall central. Idéal pour brunch et shopping local. 10 min en songthaew depuis Old City.</div>
+        </div>
+        <div class="quartier-card blue">
+          <div class="quartier-name">Riverside (Nong Hoi)</div>
+          <div class="quartier-vibe">Riverside · Bars · Romantique</div>
+          <div class="quartier-desc">Au bord de la Ping River. Restaurants avec terrasses sur l'eau, bars live music, ambiance décontractée. Good View et Riverside Bar sont des classiques. Le soir, les bateaux illuminés passent. Très photogénique.</div>
+        </div>
+        <div class="quartier-card pink">
+          <div class="quartier-name">Wualai / Night Bazaar</div>
+          <div class="quartier-vibe">Shopping · Artisanat · Soirée</div>
+          <div class="quartier-desc">Night Bazaar = marché de nuit quotidien avec souvenirs, vêtements, nourriture. Wualai Road = rue de l'argent ciselé (artisans Lanna). Le dimanche Walking Street transforme Wualai en marché géant de 18h à 22h.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="guide-divider"></div>
+    <div class="guide-section">
+      <div class="guide-section-title">🎯 Activités par type</div>
+      <div class="activities-grid">
+        <div class="activity-col">
+          <div class="activity-col-title">🐘 Nature & Excursions</div>
+          <div class="activity-item">Sanctuaire d'éléphants éthique (Elephant Nature Park / Elephant Jungle Sanctuary) — réservez à l'avance, demi-journée ~€60</div>
+          <div class="activity-item">Doi Suthep — temple doré à 1073m + vue sur la ville, 30 min en songthaew</div>
+          <div class="activity-item">Doi Inthanon — plus haute montagne de Thaïlande, chutes d'eau, tribus des collines (journée entière)</div>
+          <div class="activity-item">Sticky Waterfall (Bua Tong) — cascade qu'on peut escalader, magnifique</div>
+        </div>
+        <div class="activity-col">
+          <div class="activity-col-title">🏛 Culture & Temples</div>
+          <div class="activity-item">Wat Phra Singh — temple royal Lanna, le plus beau de la ville</div>
+          <div class="activity-item">Wat Chedi Luang — ruines d'un temple du 14e siècle, au cœur de l'Old City</div>
+          <div class="activity-item">Wat Doi Suthep — pèlerinage, vue panoramique au lever du soleil</div>
+          <div class="activity-item">Musée national de Chiang Mai — art Lanna et histoire du Lan Na Kingdom</div>
+        </div>
+        <div class="activity-col">
+          <div class="activity-col-title">🍜 Food & Spécialités</div>
+          <div class="activity-item">Khao Soi — curry aux nouilles de Chiang Mai, plat signature à goûter absolument</div>
+          <div class="activity-item">Cours de cuisine thaïe du nord (Basil Cookery, Zabb-E-Lee) — matinée marché + cuisine</div>
+          <div class="activity-item">Sunday Night Market (Wualai) — street food local authentique</div>
+          <div class="activity-item">Chez Moo (Nimman) — petit déj thaï local adoré des locaux</div>
+          <div class="activity-item">Larb (salade de viande hachée épicée) et Nam Prik Ong (dip tomate)</div>
+        </div>
+        <div class="activity-col">
+          <div class="activity-col-title">🛍 Shopping & Bien-être</div>
+          <div class="activity-item">Umbrella Village Bo Sang — fabrication artisanale parapluies peints (20 min)</div>
+          <div class="activity-item">Massage traditionnel thaï du nord (Lanna style) — 1h ~€5-8, bien plus traditionnel qu'à Bangkok</div>
+          <div class="activity-item">Nimman Road — shopping créatif thaïlandais (Thinakorn, Patom, Studio Naenna)</div>
+          <div class="activity-item">Yoga / Meditation retreat — Chiang Mai a une scène wellness très développée</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="guide-divider"></div>
+    <div class="guide-section">
+      <div class="guide-section-title">💡 Tips pratiques</div>
+      <div class="tips-grid">
+        <div class="tip-item blue"><strong>Arrivée train de nuit :</strong> Vous arrivez gare de Chiang Mai vers 7h. Songthaew rouge depuis la gare ~€1.50. Demandez au chauffeur d'hôtel si arrivée tôt.</div>
+        <div class="tip-item"><strong>Sanctuaire éléphants :</strong> Réservez dès maintenant pour août (très complet). Choisissez un sanctuaire éthique — pas de dressage ni de promenades à dos d'éléphant.</div>
+        <div class="tip-item green"><strong>Songthaew vs Grab :</strong> Les pickups rouges (songthaew) sont le transport local intra-muros ~€1. Grab pour Nimman ou excursions plus lointaines.</div>
+        <div class="tip-item orange"><strong>Sunday Walking Street :</strong> Vous arrivez dim. 2 août → parfait ! Wualai Road dès 18h. Allez-y en premier soir après votre arrivée.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 3. KHAO SOK ═══ -->
+  <div class="dest-card">
+    <div class="dest-header">
+      <div class="dest-header-left">
+        <span class="dest-emoji">🌿</span>
+        <div class="dest-name">Khao Sok</div>
+        <div class="dest-dates">5 – 7 août · 2 nuits · Parc national</div>
+        <div class="dest-pills">
+          <span class="dest-pill pill-green">🦜 Biodiversité exceptionnelle</span>
+          <span class="dest-pill pill-blue">🛶 Lac Cheow Lan</span>
+          <span class="dest-pill pill-orange">🌡 28°C · Jungle humide</span>
+          <span class="dest-pill pill-teal">💸 €20-40/pers./jour</span>
+          <span class="dest-pill pill-gray">📵 WiFi limité</span>
+        </div>
+      </div>
+      <div class="dest-vibe-box">
+        <div class="vibe-label">Ambiance</div>
+        <div class="vibe-main">Jungle & Silence</div>
+        <div class="vibe-sub">Loin de tout<br>100% nature</div>
+      </div>
+    </div>
+
+    <div class="guide-divider"></div>
+    <div class="guide-section">
+      <div class="guide-section-title">⚡ L'essentiel en 30 secondes</div>
+      <div class="tips-grid">
+        <div class="tip-item green"><strong>Ce que c'est :</strong> Parc national de 739 km², plus ancienne forêt tropicale du monde (160M d'années). Jungle dense, karsts calcaires, rivières, lac artificiel Cheow Lan.</div>
+        <div class="tip-item green"><strong>Le village :</strong> Une seule rue principale avec restaurants, agences d'excursions, quelques guesthouses. Tout est dans un rayon de 500m. Pas de nightlife — les animaux font le show.</div>
+        <div class="tip-item blue"><strong>Activité principale :</strong> Excursion lac Cheow Lan avec nuit sur houseboat (si 3 nuits) ou journée kayak. Avec 2 nuits seulement, optimisez chaque heure.</div>
+        <div class="tip-item"><strong>Attention :</strong> Août = saison des pluies = jungle INCROYABLE (verte, cascades pleines) mais averses quotidiennes. Imperméable et sacs waterproof indispensables.</div>
+      </div>
+    </div>
+
+    <div class="guide-divider"></div>
+    <div class="guide-section">
+      <div class="guide-section-title">🗺 Les zones</div>
+      <div class="quartiers-grid">
+        <div class="quartier-card">
+          <div class="quartier-name">Village Khao Sok</div>
+          <div class="quartier-vibe">Base · Restos · Agences</div>
+          <div class="quartier-desc">Petit village touristique le long de la route. C'est ici que sont vos hôtels, les restaurants, les agences d'excursions. Entrée du parc à 800m-1km. La rivière Sok traverse le village — baignade possible.</div>
+        </div>
+        <div class="quartier-card blue">
+          <div class="quartier-name">Lac Cheow Lan (Ratchaprapha)</div>
+          <div class="quartier-vibe">Houseboats · Kayak · Karsts</div>
+          <div class="quartier-desc">À 65 km du village (1h de route). Lac artificiel de 165 km² cerné de karsts calcaires vertigineux — ambiance Halong Bay en jungle. Kayak entre les ilots, grotte de chauves-souris Tham Phing Karn, baignade dans l'eau émeraude.</div>
+        </div>
+        <div class="quartier-card green">
+          <div class="quartier-name">Jungle & Sentiers</div>
+          <div class="quartier-vibe">Trek · Faune · Rivière</div>
+          <div class="quartier-desc">Sentiers de trek depuis l'entrée du parc. Avec guide obligatoire au-delà de 5km. Faune : macaques, gibbons (entendez-les le matin !), tapirs, parfois éléphants. Reptiles et oiseaux partout. Baignade dans la Sok River.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="guide-divider"></div>
+    <div class="guide-section">
+      <div class="guide-section-title">🎯 Activités classées par priorité</div>
+      <div class="activities-grid">
+        <div class="activity-col">
+          <div class="activity-col-title">⭐ À ne pas manquer</div>
+          <div class="activity-item">Journée lac Cheow Lan avec kayak + grotte — demi-journée ou journée complète, réservez à l'hôtel (€35-50/pers.)</div>
+          <div class="activity-item">Trek matinal avec guide local (1h30-3h) — gibbons, jungle dense, rivière</div>
+          <div class="activity-item">Baignade rivière Sok au coucher du soleil — eau cristalline, décor de carte postale</div>
+          <div class="activity-item">Lever du soleil dans la jungle — les sons sont incroyables à l'aube</div>
+        </div>
+        <div class="activity-col">
+          <div class="activity-col-title">🏊 Nature & Eau</div>
+          <div class="activity-item">Tube flottant sur la Sok River — bouées gonflables, descente tranquille</div>
+          <div class="activity-item">Night walk — avec guide, tarentules, serpents, insectes géants (impressionnant !)</div>
+          <div class="activity-item">Rafting (si la rivière est assez haute en août)</div>
+          <div class="activity-item">Cascade Tan Sawan — accessible à pied depuis le village</div>
+        </div>
+        <div class="activity-col">
+          <div class="activity-col-title">🌿 Slow life</div>
+          <div class="activity-item">Hammac au bord de la rivière et lecture — c'est aussi ça Khao Sok</div>
+          <div class="activity-item">Birdwatching matinal — Khao Sok est un paradis ornithologique (hornbills, kingfishers)</div>
+          <div class="activity-item">Dîner en plein air, écouter la jungle nocturne depuis votre terrasse</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="guide-divider"></div>
+    <div class="guide-section">
+      <div class="guide-section-title">💡 Tips pratiques</div>
+      <div class="tips-grid">
+        <div class="tip-item green"><strong>Réservez les excursions dès l'arrivée :</strong> Demandez à votre hôtel le soir J1. Les agences du village proposent toutes les mêmes excursions à prix similaire (~€10-50 selon activité).</div>
+        <div class="tip-item"><strong>Équipement :</strong> Chaussures fermées ou sandales waterproof, anti-moustiques FORT (DEET recommandé), crème solaire, sac waterproof.</div>
+        <div class="tip-item blue"><strong>WiFi :</strong> Très limité dans la jungle. Profitez du déconnect ! Les lodges ont généralement du WiFi à la réception.</div>
+        <div class="tip-item green"><strong>Nuit houseboat :</strong> Si vous voulez vraiment l'expérience magique du lac Cheow Lan (nuit sur l'eau, baignade à l'aube), il faut 3 nuits à Khao Sok. Avec 2 nuits, la journée lac reste très belle.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 4. SURAT THANI ═══ -->
+  <div class="dest-card">
+    <div class="dest-header">
+      <div class="dest-header-left">
+        <span class="dest-emoji">🛑</span>
+        <div class="dest-name">Surat Thani</div>
+        <div class="dest-dates">7 – 8 août · 1 nuit · Transit vers Koh Phangan</div>
+        <div class="dest-pills">
+          <span class="dest-pill pill-gray">⛴ Hub ferry Golfe de Thaïlande</span>
+          <span class="dest-pill pill-orange">🌡 31°C</span>
+          <span class="dest-pill pill-gray">💸 Nuit transit uniquement</span>
+        </div>
+      </div>
+      <div class="dest-vibe-box">
+        <div class="vibe-label">Ambiance</div>
+        <div class="vibe-main">Transit & Dodo</div>
+        <div class="vibe-sub">Ville fonctionnelle<br>Pas touristique</div>
+      </div>
+    </div>
+
+    <div class="guide-divider"></div>
+    <div class="guide-section">
+      <div class="guide-section-title">⚡ L'essentiel</div>
+      <div class="tips-grid">
+        <div class="tip-item blue"><strong>Pourquoi Surat Thani :</strong> Hub logistique pour les ferries vers Koh Samui, Koh Phangan et Koh Tao. Vous dormez ici pour prendre un ferry tôt le 8 août.</div>
+        <div class="tip-item"><strong>La ville :</strong> Ville de province sans grand intérêt touristique. Le soir, Talad Kaset Night Market propose une bonne street food locale. Moins cher que les îles.</div>
+        <div class="tip-item green"><strong>Ferry du lendemain :</strong> Terminal Raja Ferry ou Donsak Pier (30 min du centre). Réservez votre ferry Surat Thani → Koh Phangan en avance via 12Go. Départs fréquents dès 7h.</div>
+        <div class="tip-item blue"><strong>Dinner tip :</strong> Night market local de Talad Kaset (près de la gare routière) — ambiance authentique, prix très locaux.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 5. KOH PHANGAN ═══ -->
+  <div class="dest-card">
+    <div class="dest-header">
+      <div class="dest-header-left">
+        <span class="dest-emoji">🏝</span>
+        <div class="dest-name">Koh Phangan</div>
+        <div class="dest-dates">8 – 13 août · 5 nuits · Srithanu (côte ouest) + Thong Nai Pan (nord)</div>
+        <div class="dest-pills">
+          <span class="dest-pill pill-teal">🌅 Couchers de soleil</span>
+          <span class="dest-pill pill-purple">🧘 Yoga & Wellness</span>
+          <span class="dest-pill pill-blue">🌊 Plages sauvages</span>
+          <span class="dest-pill pill-orange">🌡 30°C · Mer calme</span>
+          <span class="dest-pill pill-green">💸 €30-60/pers./jour</span>
+        </div>
+      </div>
+      <div class="dest-vibe-box">
+        <div class="vibe-label">Ambiance</div>
+        <div class="vibe-main">Bohème & Tropical</div>
+        <div class="vibe-sub">Yoga + couchers de soleil<br>+ plages secrètes</div>
+      </div>
+    </div>
+
+    <div class="guide-divider"></div>
+    <div class="guide-section">
+      <div class="guide-section-title">⚡ L'essentiel en 30 secondes</div>
+      <div class="tips-grid">
+        <div class="tip-item blue"><strong>Full Moon Party :</strong> La suivante est le 19 août (après votre départ). Vous évitez la foule hardcore de Haad Rin — parfait pour profiter des plages en paix.</div>
+        <div class="tip-item purple"><strong>Srithanu (J1-J3) :</strong> La côte ouest bohème. Sunset bars, yoga studios, restaurants végétariens/végans, écolodges. Clientèle : long-termers, yogis, expats. Le plus "vibe" de l'île.</div>
+        <div class="tip-item green"><strong>Thong Nai Pan (J3-J5) :</strong> Plage au nord, la plus belle et la moins fréquentée de l'île. Deux anses : Thong Nai Pan Noi (plus calme) et Yai (votre hôtel). Route de montagne pour y accéder.</div>
+        <div class="tip-item"><strong>Transport sur l'île :</strong> Scooter indispensable (~€8/jour). Les routes de montagne sont sinueuses. Taxi/songthaew aussi disponibles mais chers.</div>
+      </div>
+    </div>
+
+    <div class="guide-divider"></div>
+    <div class="guide-section">
+      <div class="guide-section-title">🗺 Quartiers & Plages</div>
+      <div class="quartiers-grid">
+        <div class="quartier-card purple">
+          <div class="quartier-name">Srithanu</div>
+          <div class="quartier-vibe">Yoga · Sunset · Bohème</div>
+          <div class="quartier-desc">Le village bohème de l'île. Restaurants avec vue mer, cafés healthy, studios de yoga (Agama, The Yoga Retreat), soirées chill au bord de l'eau. Le meilleur endroit pour les couchers de soleil de l'île. Votre zone pour J1-J3.</div>
+        </div>
+        <div class="quartier-card">
+          <div class="quartier-name">Haad Salad / Haad Yao</div>
+          <div class="quartier-vibe">Plages dorées · Eaux turquoise</div>
+          <div class="quartier-desc">Deux des plus belles plages de la côte ouest, à 10-15 min de Srithanu en scooter. Haad Salad = petite crique tropicale parfaite, snorkeling direct depuis la plage. Haad Yao = longue plage de sable blanc, eaux calmes.</div>
+        </div>
+        <div class="quartier-card blue">
+          <div class="quartier-name">Thong Nai Pan Yai & Noi</div>
+          <div class="quartier-vibe">Sauvage · Exclusif · Nature</div>
+          <div class="quartier-desc">La côte nord est accessible par une route de montagne (30 min depuis le centre). Deux anses jumelées. Noi = plus petite, plus calme, ambiance familia. Yai = plus large, quelques restos et bars. Eau cristalline, très peu de touristes de masse.</div>
+        </div>
+        <div class="quartier-card gold">
+          <div class="quartier-name">Thong Sala (port)</div>
+          <div class="quartier-vibe">Port · Shopping · Restos</div>
+          <div class="quartier-desc">Port principal de l'île, arrivée des ferries. Pas d'intérêt touristique majeur mais pratique : supermarchés (Big C, 7-Eleven), pharmacies, location de scooters, restos abordables. Walking Street le vendredi soir.</div>
+        </div>
+        <div class="quartier-card pink">
+          <div class="quartier-name">Haad Rin</div>
+          <div class="quartier-vibe">Full Moon · Festif</div>
+          <div class="quartier-desc">La plage de la Full Moon Party — vous évitez la soirée (19 août, après votre départ). En dehors de la Full Moon, Haad Rin est une belle plage animée avec bars et restos. Accessible en bateau taxi depuis Thong Sala (30 min).</div>
+        </div>
+        <div class="quartier-card">
+          <div class="quartier-name">Chaloklum (nord)</div>
+          <div class="quartier-vibe">Village de pêcheurs · Authentique</div>
+          <div class="quartier-desc">Village de pêcheurs authentique sur la côte nord. Très peu touristique, poissons et fruits de mer ultra-frais, ambiance thaïlandaise locale. Belles excursions de snorkeling vers l'île voisine (Koh Ma). À 20 min de Thong Nai Pan.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="guide-divider"></div>
+    <div class="guide-section">
+      <div class="guide-section-title">🎯 Activités par type</div>
+      <div class="activities-grid">
+        <div class="activity-col">
+          <div class="activity-col-title">🌅 Couchers de soleil</div>
+          <div class="activity-item">Amsterdam Bar (Srithanu) — le spot sunset #1 de l'île, pieds dans l'eau</div>
+          <div class="activity-item">Karma Beach Bar — ambiance relax, coussins, cocktails</div>
+          <div class="activity-item">Haad Salad — coucher de soleil depuis la plage sans bar (nature pure)</div>
+          <div class="activity-item">Viewpoint au-dessus de Srithanu — vue sur toute la côte ouest</div>
+        </div>
+        <div class="activity-col">
+          <div class="activity-col-title">🤿 Mer & Activités</div>
+          <div class="activity-item">Snorkeling à Haad Salad et Koh Ma (îlot nord) — coraux + poissons tropicaux</div>
+          <div class="activity-item">Excursion bateau demi-journée — tour des plages secrètes + snorkeling</div>
+          <div class="activity-item">Kayak de mer depuis Srithanu — explorer la côte</div>
+          <div class="activity-item">Stand Up Paddle au coucher du soleil</div>
+        </div>
+        <div class="activity-col">
+          <div class="activity-col-title">🧘 Wellness & Slow</div>
+          <div class="activity-item">Cours de yoga à Agama Yoga (Srithanu) ou The Yoga Retreat</div>
+          <div class="activity-item">Massage thaï à Srithanu — nombreuses salles, ~€10/h</div>
+          <div class="activity-item">Café de plage + lecture matinale à Thong Nai Pan Noi</div>
+          <div class="activity-item">Hammam / spa à l'hôtel ou sur Haad Yao</div>
+        </div>
+        <div class="activity-col">
+          <div class="activity-col-title">🛵 Explorer l'île</div>
+          <div class="activity-item">Scooter tour de l'île en une journée (route côtière + col)</div>
+          <div class="activity-item">Viewpoint Koh Phangan — panorama 360° depuis le sommet central</div>
+          <div class="activity-item">Secret Beach (Haad Khom) — plage cachée accessible à pied ou à moto</div>
+          <div class="activity-item">Village de Chaloklum pour dîner de poissons frais</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="guide-divider"></div>
+    <div class="guide-section">
+      <div class="guide-section-title">💡 Tips pratiques</div>
+      <div class="tips-grid">
+        <div class="tip-item purple"><strong>Srithanu pour les couchers de soleil :</strong> Chaque soir autour de 18h30-19h, tous les bars de la côte ouest se remplissent. Prenez un cocktail les pieds dans l'eau.</div>
+        <div class="tip-item green"><strong>Thong Nai Pan :</strong> Faites vos courses à Thong Sala avant de monter — les prix sont 30% plus chers dans le nord. Emportez du cash.</div>
+        <div class="tip-item"><strong>Route de montagne :</strong> Pour aller de Srithanu à Thong Nai Pan en scooter, la route est belle mais sinueuse. Évitez si pluie ou nuit. En taxi songthaew sinon (€8-12 la course).</div>
+        <div class="tip-item blue"><strong>Ferry Koh Phangan → Koh Tao (13 août) :</strong> Départ Thong Sala (port). Lomprayah à 8h30 recommandé. Réservez via 12Go ou à l'hôtel la veille.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 6. KOH TAO ═══ -->
+  <div class="dest-card">
+    <div class="dest-header">
+      <div class="dest-header-left">
+        <span class="dest-emoji">🤿</span>
+        <div class="dest-name">Koh Tao</div>
+        <div class="dest-dates">13 – 17 août · 4 nuits · Mae Haad / Sairee / Hilltop</div>
+        <div class="dest-pills">
+          <span class="dest-pill pill-blue">🤿 Capitale mondiale plongée</span>
+          <span class="dest-pill pill-teal">🌊 Coraux exceptionnels</span>
+          <span class="dest-pill pill-orange">🌡 29°C · Mer 28°C</span>
+          <span class="dest-pill pill-green">💸 €30-65/pers./jour</span>
+          <span class="dest-pill pill-purple">🏝 Petite île (21 km²)</span>
+        </div>
+      </div>
+      <div class="dest-vibe-box">
+        <div class="vibe-label">Ambiance</div>
+        <div class="vibe-main">Plongée & Détente</div>
+        <div class="vibe-sub">Coraux + sunsets<br>île à taille humaine</div>
+      </div>
+    </div>
+
+    <div class="guide-divider"></div>
+    <div class="guide-section">
+      <div class="guide-section-title">⚡ L'essentiel en 30 secondes</div>
+      <div class="tips-grid">
+        <div class="tip-item blue"><strong>L'île :</strong> Koh Tao = paradis de la plongée. La plus petite des trois îles du Golfe, la plus authentique. Pas de voiture, scooter ou taxi de plage. Ambiance décontractée, pas de mégaclubs.</div>
+        <div class="tip-item teal" style="background:#F0FDFA;border-left-color:#0D9488;color:#134e4a"><strong>Plongée :</strong> Si vous ne plongez pas encore, c'est LE endroit pour passer votre Open Water PADI (~€300, 3-4 jours). Eau cristalline, nombreux dive shops, encadrements de qualité.</div>
+        <div class="tip-item green"><strong>Taille :</strong> L'île est petite — on peut en faire le tour en scooter en 1h. Tout est accessible facilement. Mae Haad (port + vie locale), Sairee (plage + bars), côte est (calme + coraux).</div>
+        <div class="tip-item"><strong>Août :</strong> Pleine saison, mer du Golfe très calme (pas de vagues) — idéal pour snorkeling et plongée. Quelques averses mais brèves.</div>
+      </div>
+    </div>
+
+    <div class="guide-divider"></div>
+    <div class="guide-section">
+      <div class="guide-section-title">🗺 Quartiers & Plages</div>
+      <div class="quartiers-grid">
+        <div class="quartier-card blue">
+          <div class="quartier-name">Mae Haad</div>
+          <div class="quartier-vibe">Port · Restos · Vie locale</div>
+          <div class="quartier-desc">Le port principal de l'île — arrivée des ferries. Supermarchés, pharmacie, restos, bars, dive shops. La plage Mae Haad est pratique mais pas la plus belle. C'est le centre de vie locale, plus authentique que Sairee. Votre hôtel (Sunrise) est ici.</div>
+        </div>
+        <div class="quartier-card gold">
+          <div class="quartier-name">Sairee Beach</div>
+          <div class="quartier-vibe">Plage principale · Bars · Dive shops</div>
+          <div class="quartier-desc">La plage principale de Koh Tao — 2 km de sable blanc avec vue sur Koh Nang Yuan. Concentration de dive shops, restaurants de bord de mer, bars sunset, équipements de plage. Navette 5x/jour depuis Tarna Resort. Plus animée le soir.</div>
+        </div>
+        <div class="quartier-card">
+          <div class="quartier-name">Côte est (Ao Leuk, Chalok Ban Kao)</div>
+          <div class="quartier-vibe">Calme · Snorkeling · Nature</div>
+          <div class="quartier-desc">La côte est est plus calme, moins développée. Ao Leuk = petite crique avec les meilleurs coraux de l'île pour le snorkeling. Chalok Ban Kao = baie tranquille avec plage et restaurants posés. Moins de monde qu'à Sairee.</div>
+        </div>
+        <div class="quartier-card purple">
+          <div class="quartier-name">Koh Nang Yuan</div>
+          <div class="quartier-vibe">Îlot paradisiaque · Vue</div>
+          <div class="quartier-desc">Trois îlots reliés par des bancs de sable — photo iconique de Koh Tao. À 10 min en bateau. Entrée €10 (politique anti-plastique stricte). Vue depuis le viewpoint en haut = la plus belle de la région. Baignade + snorkeling depuis les bancs de sable.</div>
+        </div>
+        <div class="quartier-card green">
+          <div class="quartier-name">Hilltop</div>
+          <div class="quartier-vibe">Vue panoramique · Calme absolu</div>
+          <div class="quartier-desc">Zone perchée au-dessus de Mae Haad. Votre hôtel Tarna Align Resort est ici — vue mer panoramique depuis la salle de bain ! Calme total, couchers de soleil magnifiques, navette pour descendre à Sairee. Idéal pour décompresser.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="guide-divider"></div>
+    <div class="guide-section">
+      <div class="guide-section-title">🎯 Activités par type</div>
+      <div class="activities-grid">
+        <div class="activity-col">
+          <div class="activity-col-title">🤿 Plongée & Snorkeling</div>
+          <div class="activity-item">Open Water PADI — 3-4 jours, ~€290-320, obtenez votre certification pour la vie !</div>
+          <div class="activity-item">Discover Scuba (1 jour) — si vous ne voulez pas la certification complète, ~€80</div>
+          <div class="activity-item">Snorkeling à Ao Leuk — meilleurs coraux de surface de l'île</div>
+          <div class="activity-item">Snorkeling à Koh Nang Yuan — depuis les bancs de sable</div>
+          <div class="activity-item">Dive trip Japanese Gardens — site renommé, tortues fréquentes</div>
+        </div>
+        <div class="activity-col">
+          <div class="activity-col-title">🏝 Plages & Mer</div>
+          <div class="activity-item">Koh Nang Yuan — excursion bateau obligatoire, vue depuis viewpoint</div>
+          <div class="activity-item">Sairee Beach — longue plage, sunset depuis les bars de plage</div>
+          <div class="activity-item">Freedom Beach — petite plage cachée côte ouest, accès scooter</div>
+          <div class="activity-item">Kayak de mer depuis Mae Haad — explorer les petites criques</div>
+        </div>
+        <div class="activity-col">
+          <div class="activity-col-title">🥾 Randonnée & Vues</div>
+          <div class="activity-item">John Suwan Viewpoint — meilleure vue de l'île (coucher de soleil), 20 min de marche</div>
+          <div class="activity-item">Koh Nang Yuan Viewpoint — panorama sur les trois îlots et la mer</div>
+          <div class="activity-item">Trek Ao Ta Note — randonnée côte est, criques sauvages</div>
+          <div class="activity-item">Tour de l'île en scooter (1 journée) — découvrez les plages secrètes</div>
+        </div>
+        <div class="activity-col">
+          <div class="activity-col-title">🍻 Food & Soirées</div>
+          <div class="activity-item">Sairee Beach bars — Fishbowl, Lotus, Big Blue — ambiance décontractée</div>
+          <div class="activity-item">Sunrise Koh Tao — proprio Jun (francophone), connaît tous les bons spots</div>
+          <div class="activity-item">Fizz Beach Lounge — couchers de soleil à Sairee, vue sur Koh Nang Yuan</div>
+          <div class="activity-item">Darawan Restaurant (Chalok) — meilleure cuisine thaïe locale de l'île</div>
+          <div class="activity-item">Koh Tao Night Market — vendredi soir à Mae Haad</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="guide-divider"></div>
+    <div class="guide-section">
+      <div class="guide-section-title">💡 Tips pratiques</div>
+      <div class="tips-grid">
+        <div class="tip-item blue"><strong>Dive shops :</strong> Nombreux sur Sairee. Réputation solide : Big Blue Diving, Crystal Dive, Scuba Junction. Comparez mais la qualité est généralement bonne partout.</div>
+        <div class="tip-item green"><strong>Koh Nang Yuan :</strong> Arrivez tôt (avant 9h30) — l'affluence monte vite. Pas de crème solaire chimique autorisée (seulement minérale). Emportez votre eau, pas de plastique sur l'île.</div>
+        <div class="tip-item"><strong>Scooter :</strong> Routes étroites et sinueuses, certaines très pentues. Conduisez prudemment, évitez la nuit. Location ~€8/jour.</div>
+        <div class="tip-item blue"><strong>Retour Bangkok (16-17 août) :</strong> Lomprayah ferry + vol recommandé. Vérifiez l'option B (Surat Thani + vol) selon les horaires. Réservez tôt pour ne pas manquer votre vol retour Paris du 19.</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end guide-wrap -->
+</div><!-- end tab-guide -->
+
 <!-- FOOTER -->
 <div class="footer">
   Thaïlande 2026 · Yssa &amp; Morgane · Tous les liens ouvrent Booking.com, 12Go.asia ou AirAsia · Genius VIP Niveau 3 appliqué automatiquement
 </div>
+
+<script>
+  function switchTab(tab) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+    event.target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
 
 </body>
 </html>
